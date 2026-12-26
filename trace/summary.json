@@ -1,0 +1,11 @@
+{
+  "schema": "pc-trace/1",
+  "problem_id": "PC-002799",
+  "events": 9,
+  "physics_checks_passed": 80,
+  "physics_checks_total": 80,
+  "tamper_tests_rejected": 16,
+  "tamper_tests_total": 16,
+  "overall_status": "PASS",
+  "redacted": true
+}

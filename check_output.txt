@@ -1,0 +1,58 @@
+PC-2799 DIRECT-PHYSICS CERTIFICATION REPORT
+================================================================
+MOD1_SYMBOLIC_NIELSEN=True (27/27)
+  hirvonen_I3_1_exact=-m/(4*pi)
+  hirvonen_J1_exact_k2=-1/(12*pi*(m1 + m2)**3) (pub: 1/(12*pi*(m1 + m2)**3))
+  ew_2601_fullZ_all_xi_diff_is_zero=True
+MOD2_SMEFT_PRD_AUDIT=True (10/10)
+  exact_pole_128=51*g**4 - 18*g**2*gp**2 - 5*gp**4
+  B_exact_512=-51*g**4 + 18*g**2*gp**2 + 5*gp**4
+  B_prd_512=-17*g**4 + 18*g**2*gp**2 + 3*gp**4
+  RG_violation_512=-34*g**4 + 2*gp**4
+  exact_ln_mW_plus_mZ=0
+  prd_spurious_ln_mW_plus_mZ=(R - 1)**2*(R + 1)**2*(2*R**4 + 15*R**2 + 3)/R**4
+  SM_g0.65_gp0.35_V2_norm16pi2_exact=[-0.12058547173468737237 +/- 2.06e-21]
+  SM_g0.65_gp0.35_V2_norm16pi2_prd=[0.14271353218105624997 +/- 7.33e-22]
+  SMEFT Lambda=590 GeV: Tn=69.879 B0=197.6307 B1_exact=-57.6307 B1_prd=-47.4852 dB1=10.1455 dmu_exact=11.9677 dmu_prd=5.5873 phiZ0/phi0=0.0411
+  SMEFT Lambda=600 GeV: Tn=75.350 B0=207.0659 B1_exact=-67.0659 B1_prd=-52.8973 dB1=14.1686 dmu_exact=15.7263 dmu_prd=6.4984 phiZ0/phi0=0.0454
+  SMEFT Lambda=610 GeV: Tn=79.804 B0=217.0753 B1_exact=-77.0753 B1_prd=-58.0319 dB1=19.0434 dmu_exact=19.9728 dmu_prd=7.0783 phiZ0/phi0=0.0493
+MOD3_ABELIAN_HIGGS_EFT=True (18/18)
+  BP1: Q=3782.999 kappa=0.085818 LO(Tn=544.7746, 1e4a=0.1293, Psi=0.999962, bH=95001.66) NLO(Tn=545.4787, 1e4a=0.1063, Psi=0.999968, bH=147661.06)
+  BP1_GI: max_rel_dF_NLO=2.502e-60 max_abs_dB1=1.742e-07 max_surf=1.228e-04
+  BP1_CONV1L_0_to_20: dTN=+0.417% daN=-20.391% ddp=-53.350%
+  BP2: Q=162.903 kappa=0.183854 LO(Tn=23.7590, 1e4a=0.6238, Psi=0.999818, bH=42402.18) NLO(Tn=23.8323, 1e4a=0.5067, Psi=0.999851, bH=67024.46)
+  BP2_GI: max_rel_dF_NLO=2.215e-62 max_abs_dB1=1.467e-07 max_surf=1.359e-04
+  BP2_CONV1L_0_to_20: dTN=+0.853% daN=-14.889% ddp=-39.487%
+MOD4_HYDRO_WALL_SPEED=True (11/11)
+  BP1_LO: v_w=0.57981 (pub=0.57981) v_J=0.57992 fit=0.57995
+  BP1_NLO: v_w=0.57839 (pub=0.57839) v_J=0.57957 fit=0.57971
+  BP2_LO: v_w=0.58303 (pub=0.58303) v_J=0.58304 fit=0.58278
+  BP2_NLO: v_w=0.57966 (pub=0.57966) v_J=0.58226 fit=0.58221
+  BP2_CONV1L_xi=0.0: v_w=NONE v_J=0.58312 fit=0.58285
+  BP2_CONV1L_xi=0.5: v_w=NONE v_J=0.58311 fit=0.58284
+  BP2_CONV1L_xi=1.0: v_w=0.58306 v_J=0.58309 fit=0.58282
+  BP2_CONV1L_xi=20.0: v_w=0.58017 v_J=0.58250 fit=0.58239
+MOD5_TIMESCALES_JMAK=True (14/14)
+  beta_nu_over_beta_2=[0.6162752907757255632541 +/- 1.80e-23]
+  cube_gw_scale_factor=[4.272437656132376375863 +/- 2.86e-22]
+  exp_beta_nu=1.00025 norm=1.00007
+  incomplete: h_inf=0.37713 norm=0.62245 exact_1_minus_defect=0.62245
+  simultaneous: ratio=0.62122 exact=0.61628
+TAMPER_TESTS_REJECTED=16/16
+  T01_mod1_hbar_sign_flip=REJECTED
+  T02_mod1_C_g_factor_2=REJECTED
+  T03_mod1_Z_g_coeff_wrong=REJECTED
+  T04_mod1_J1_sign_flip=REJECTED
+  T05_mod2_sm_sign_override=REJECTED
+  T06_mod2_prd_B_fixed_to_exact=REJECTED
+  T07_mod2_wrong_pole_substituted=REJECTED
+  T08_mod3_drop_Zg_from_B1=REJECTED
+  T09_mod3_Q_scale_corrupted_10pct=REJECTED
+  T10_mod3_B1_gauge_drift_injected=REJECTED
+  T11_mod4_vw_corrupted_to_0p90=REJECTED
+  T12_mod4_bp2_xi0_spurious_root_injected=REJECTED
+  T13_mod5_beta_nu_ratio_set_to_1=REJECTED
+  T14_mod5_drop_I1_coupling_typo=REJECTED
+  T15_mod5_norm_defect_broken=REJECTED
+  T16_manifest_sha256_tamper=REJECTED
+OVERALL_STATUS=PASS
