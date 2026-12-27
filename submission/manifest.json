@@ -1,14 +1,14 @@
 {
   "files": {
     "src/__init__.py": "92ce7ff8a0f74abdb84da1bcd42b12ea55a536e858c95f980e34c7994dcdd715",
-    "src/mod1_symbolic_nielsen.py": "7f7b599baeb83f9b2abcb85b6e6e4422d3a51f05e5a37daae4cf78c31ff81b36",
-    "src/mod2_smeft_prd_audit.py": "584d19e7a4b419a2c77e446481937436cdf107b73d4c5c6211fe4ea51abf1db5",
-    "src/mod3_abelian_higgs_eft.py": "d0c9e1812e8243420f91ec5737d06a36edca971a13de69870f84653d61d1656c",
-    "src/mod4_hydro_wall_speed.py": "86d9ec843e215b22dbc37698d62108be44f15c7696274d10245c848714995c15",
-    "src/mod5_timescales_jmak.py": "ebaee505085628c8b26081745fe1ce5d4c1d0e7201878c5276036653f08961d5",
+    "src/mod1_symbolic_nielsen.py": "09fe6fce116b5d72581a7ec4e52b2d23a4f9c508c628214a18325fe3eda02e4a",
+    "src/mod2_smeft_prd_audit.py": "8cfb5b6c353b6f1af53dcd2bead6eab60ae91c7e81d026bde8bd7eb0ed748ad1",
+    "src/mod3_abelian_higgs_eft.py": "027c990c465631aa43eb376fdfb5b1b1f414b9b34e1f939cf5800f405d6f1eaf",
+    "src/mod4_hydro_wall_speed.py": "1c41339729afaedede40909f9d4cad63fbfe59322e65970843fc17b1f42ef240",
+    "src/mod5_timescales_jmak.py": "83a423f96bdb178a4e81601c7efb94c0d389ff73814a8e384f272ed215590c30",
     "src/mod6_tamper_tests.py": "ed8210784ed400a33231d4b80faebbdf7e938808fb205598d277b94612216f16",
-    "submission/certify_all.py": "d36591edc3df0def6653bb329ffd131c6840f36cd85b510369d5f8d651335bf2",
-    "submission/summary.json": "dca8f1190c587d896d53780a8ca58cd19d4f784875e13d0db79fa39c809d97d7"
+    "submission/certify_all.py": "3f446c4bfbeb0d238a2b23e2760a1d564f6d7f55eef6b195ca6cd00a47883a9a",
+    "submission/summary.json": "db09f9bbf61775497f9f77cc9b9636d36175c1526443423b0980f9c6ff839144"
   },
   "problem_id": "PC-002799"
 }

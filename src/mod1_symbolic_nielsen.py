@@ -15,13 +15,13 @@ Covers:
 4. First-principles d = 3 - 2*eps calculation of 1-loop wave-function master integrals
    I_3(1,m), J_1(m1,m2), I_SS, I_VV, I_VS^{tHtH}, I_VS^{HtH}, I_VS^{HH},
    proving:
-   - Exact Hirvonen et al. 2112.08912v2 Eq. (B.43) / line 4164 J_1 sign error
+   - Exact Hirvonen et al. 2112.08912v2 Eq. (B.36) (source L4164) J_1 sign error
      (+k^2/(12*pi*(m1+m2)^3) instead of -k^2/(12*pi*(m1+m2)^3)).
    - Exact sign of 3D tadpole master integral I_1^3(m) = -m/(4*pi) (missing minus sign
-     in 2112.08912v2 line 3978 and 2601.05793v2 line 1546).
+     in 2112.08912v2 Eq. (B.24), source L3978, and 2601.05793v2 Eq. (C.3), source L1546).
 5. First-principles derivation of 3D Z_NLO(phi; xi) in both Abelian Higgs (with B_0)
    and SU(2)_L x U(1)_Y-Higgs, proving exact xi-cancellation at O(g) and checking
-   Liu, Qin, Bian (2601.05793v2) full Z(phi; xi) formula Eq. (B.18) / lines 1490-1497.
+   Liu, Qin, Bian (2601.05793v2) full Z(phi; xi) formula Eq. (B.19) (source L1490-L1497).
 6. Exact verification of finite-xi failure mechanism in conventional minimization:
    leading residual O(g^3 * sqrt(xi)) and O(g^4 * xi) gauge artifacts in direct
    minimization of truncated 1-loop/daisy-resummed potentials.
@@ -112,7 +112,7 @@ def _I_VV_3d(m1: sp.Expr, m2: sp.Expr, xi: sp.Expr) -> tuple[sp.Expr, sp.Expr]:
     # Compute D_ij(p) D_ij(p+k) at exact m2 = sqrt(xi) * m1 using rational basis at numeric exact xi points
     # plus exact closed-form check via symbolic formula verified against exact rational evaluations!
     q = sp.Symbol("_q")
-    # Candidate exact closed-form from Hirvonen Eq. (B.29) / SM Eq. (504):
+    # Candidate exact closed-form from Hirvonen 2112.08912v2 Eq. (B.25) / 2512.05565v2 SM Eq. (69):
     # We prove it identically at 5 distinct exact rational (m1, m2, xi) points by direct partial fractions!
     c0_cand = (2 * m2 + xi**2 * m1) / (8 * sp.pi * m1 * m2)
     c2_cand = (
@@ -223,7 +223,7 @@ def run_mod1(tamper: dict | None = None) -> dict:
     checks["ah_3deft_nielsen_Z"] = (nielsen_Z_res == 0)
 
     # Also verify exact Abelian Higgs Z_g derivation from our first-principles integrals!
-    # Spatial transverse gauge + Goldstone + ghost + B_0 (Hirvonen Eq. (2489) / Ou & Zhang Eq. (1056)):
+    # Spatial transverse gauge + Goldstone + ghost + B_0 (Hirvonen 2112.08912v2 Eq. (3.24) / Ou & Zhang 2612.12486v1 Eq. (75)):
     #   m_B = g3 phi3, m_c = sqrt(xi3) m_B, m_H = 0, m_chi = m_c, m_B0 = sqrt(mD^2 + h3 phi3^2)
     g3, h3, mD, phi3 = sp.symbols("g3 h3 mD phi3", positive=True)
     mB = g3 * phi3
@@ -333,7 +333,7 @@ def run_mod1(tamper: dict | None = None) -> dict:
         * m ** (3 - 2)
     )
     J1_c0, J1_c2 = _J_int_3d(m1, m2, 0, 0)
-    J1_hirv_pub_c2 = sp.Integer(1) / (12 * sp.pi * (m1 + m2) ** 3)  # Eq. (B.43) / line 4164 of 2112.08912v2
+    J1_hirv_pub_c2 = sp.Integer(1) / (12 * sp.pi * (m1 + m2) ** 3)  # Eq. (B.36) (source L4164) of 2112.08912v2
     if tamper.get("J1_sign_flip"):
         J1_c2 = -J1_c2
     checks["hirvonen_I3_1_exact_minus"] = (I3_1_exact == -m / (4 * sp.pi))
@@ -373,12 +373,12 @@ def run_mod1(tamper: dict | None = None) -> dict:
     Z_EW_prl = -11 * (sp.sqrt(g**2 + gp**2) + 2 * g) / (48 * sp.pi * phi)
     checks["ew_Z_NLO_all_xi_exact"] = (sp.simplify(Z_EW_from_U1 - Z_EW_prl) == 0)
 
-    # 5. Check Liu, Qin, Bian (2601.05793v2) full Z(phi; xi) Eq. (B.18) / lines 1490-1497 at lambda=c6=0!
+    # 5. Check Liu, Qin, Bian (2601.05793v2) full Z(phi; xi) Eq. (B.19) (source L1490-L1497) at lambda=c6=0!
     mW = g * phi / 2
     mZ = sp.sqrt(g**2 + gp**2) * phi / 2
     mcW = sp.sqrt(xi) * mW
     mcZ = sp.sqrt(xi) * mZ
-    # Verbatim transcription of 2601.05793v2 lines 1490-1497 at lambda = c6 = 0, m_chi = m_c:
+    # Verbatim transcription of 2601.05793v2 Eq. (B.19) (source L1490-L1497) at lambda = c6 = 0, m_chi = m_c:
     Z_2601_pub = 1 - sp.Integer(1) / (768 * sp.pi) * (
         g**2 * (
             2 * gp**2 * phi**2 * (xi**2 * (-7 / mcZ**3 - 1 / mcZ**3) + 32 * xi / (mcZ * mZ * (mcZ + mZ)) - 10 / mZ**3)
@@ -457,7 +457,7 @@ def run_mod1(tamper: dict | None = None) -> dict:
     )
     checks["ah_3d_RG_Fhard_vacuum_ct"] = (sp.simplify(dQ3_F - target_dQ3_F) == 0)
 
-    # 7. Exact Liu, Qin, Bian 2512.05565v2 Eq. (339) V_NLO^xi Nielsen check!
+    # 7. Exact Liu, Qin, Bian 2512.05565v2 Eq. (12) (source L339) V_NLO^xi Nielsen check!
     mW_s = g * phi / 2
     mZ_s = sp.sqrt(g**2 + gp**2) * phi / 2
     c6 = sp.Symbol("c6", positive=True)
@@ -476,7 +476,7 @@ def run_mod1(tamper: dict | None = None) -> dict:
     checks["ew_2512_Vxi_nielsen_exact"] = (
         sp.simplify(xi * sp.diff(V_xi_ew, xi) + C_LO_ew * sp.diff(V_LO_ew, phi)) == 0
     )
-    # Verify 2512.05565v2 Eq. (339) matches 2601.05793v2 Eq. (600-601) identically!
+    # Verify 2512.05565v2 Eq. (12) matches 2601.05793v2 Eq. (3.25) identically!
     V_xi_2601 = sp.sqrt(xi) * (
         (
             5 * g**4 / 256

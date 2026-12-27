@@ -3,9 +3,9 @@
 Proves from scratch in d = 3 - 2*eps dimensions (Landau gauge xi = 0, ultrasoft scale, m_h = m_G = 0):
 1. Exact master integrals D_VSS(m,0,0), D_VGG(m,0,0), D_VVS(m,0,0) (to O(eps)), D_VVS(m1,m2,0),
    D_VVV(m,m,M), and D_VVV(m,m,0) (with direct tensor-contraction cross-check!).
-2. Exact 1/eps pole of V_2^ultrasoft matches Croon et al. (arXiv:2009.10080v2, Eq. (C.18))
+2. Exact 1/eps pole of V_2^ultrasoft matches Croon et al. (arXiv:2009.10080, Eq. (B.123))
    delta mu_{h,3}^2 = -(1/eps)/(4*(4*pi)^2) * (51/16 g^4 - 9/8 g^2 g'^2 - 5/16 g'^4) IDENTICALLY.
-3. Exact proof that PRD 114, L031703 (2026) (arXiv:2512.05565v2) Eqs. (350)-(360) for
+3. Exact proof that PRD 114, L031703 (2026) (arXiv:2512.05565v2) Eqs. (13)-(15) (source L343-L361; B in Eq. (15)) for
    V_NLO^0 = A phi^2 + B phi^2 ln(phi/mu_bar) are erroneous in BOTH A and B:
    - B_PRD = (-17 g^4 + 18 g^2 g'^2 + 3 g'^4)/(512 pi^2) vs B_exact = (-51 g^4 + 18 g^2 g'^2 + 5 g'^4)/(512 pi^2),
      violating 3D MS-bar RG invariance by (34 g^4 - 2 g'^4)/(512 pi^2) * phi^2.
@@ -15,10 +15,10 @@ Proves from scratch in d = 3 - 2*eps dimensions (Landau gauge xi = 0, ultrasoft 
 4. Quantifies the counterfactual effect that the printed V_NLO^0 formula would have IF inserted
    into our own 3D SMEFT calculation (Lambda = 590, 600, 610 GeV) on bounce action B_0 + B_1,
    nucleation rate exp(-dB_1), beta/H, and spurious mu_bar_3 scale variation, using the 3D SMEFT
-   matching relations of Croon et al. (arXiv:2009.10080v2) / Liu, Qin, Bian (2601.05793v2).
+   matching relations of Croon et al. (arXiv:2009.10080) / Liu, Qin, Bian (2601.05793v2, Eqs. (A.17)-(A.32)).
    This does NOT establish that the published numerical figures of arXiv:2512.05565v2 used the
    printed erroneous formula; the effect on the paper's published results is left undetermined.
-5. Proves the breakdown of PRD Eq. (380) / 2601.05793 Eq. (822) bounce approximation
+5. Proves the breakdown of PRD Eq. (17) (source L380) / 2601.05793v2 Eq. (5.3) (source L822) bounce approximation
    nabla^2 phi = V'/Z by computing the exact zero-crossing phi_* where Z(phi_*) = 0.
 """
 
@@ -192,7 +192,7 @@ def _exact_3d_ultrasoft_symbolic() -> dict:
         and sp.simplify(N_vvv - N_vvv.subs({q2: k2, k2: q2}, simultaneous=True)) == 0
     )
 
-    # Now assemble exact 3D ultrasoft SU(2)_L x U(1)_Y-Higgs V_2 (Croon et al. 2009.10080v2 Eqs. (C.6)-(C.15))
+    # Now assemble exact 3D ultrasoft SU(2)_L x U(1)_Y-Higgs V_2 (Croon et al. 2009.10080 Eqs. (B.113)-(B.122))
     mW = g * phi / 2
     mZ = sp.sqrt(g**2 + gp**2) * phi / 2
     cW = g / sp.sqrt(g**2 + gp**2)
@@ -207,8 +207,8 @@ def _exact_3d_ultrasoft_symbolic() -> dict:
         + sp.Rational(1, 4) * g**4 * gp**2 * phi**2 / (g**2 + gp**2) * DVVS(mW, sp.Integer(0))
         + sp.Rational(1, 4) * g**2 * gp**4 * phi**2 / (g**2 + gp**2) * DVVS(mW, mZ)
     )
-    # Note sign of VVV and VGG in V_2 = -(VSS + VGG + VVS + VVV) where Croon Eq. (C.10)-(C.11) uses -1/2 D_VVV and -2 g^2 D_VGG
-    # Verified directly by matching 1/eps pole to delta mu_{h,3}^2 in Croon Eq. (C.18)!
+    # Note sign of VVV and VGG in V_2 = -(VSS + VGG + VVS + VVV) where Croon Eqs. (B.117)-(B.118) use -1/2 D_VVV and -2 g^2 D_VGG
+    # Verified directly by matching 1/eps pole to delta mu_{h,3}^2 in Croon Eq. (B.123)!
     VVV = (
         sp.Rational(1, 2) * g**4 / (g**2 + gp**2) * DVVV_mmM(mW, mZ)
         + sp.Rational(1, 2) * g**2 * gp**2 / (g**2 + gp**2) * DVVV_mm0(mW)
@@ -365,7 +365,7 @@ def _v2_exact_arb(phi: flint.arb, g: flint.arb, gp: flint.arb, mu: flint.arb) ->
 
 
 def _v2_prd_arb(phi: flint.arb, g: flint.arb, gp: flint.arb, mu: flint.arb) -> flint.arb:
-    """Outward-rounded Arb evaluation of PRD 114, L031703 (2026) / 2512.05565v2 Eqs. (350)-(360) verbatim."""
+    """Outward-rounded Arb evaluation of PRD 114, L031703 (2026) / 2512.05565v2 Eqs. (13)-(15) (source L343-L361) verbatim."""
     pi = flint.arb.pi()
     cW = g / (g**2 + gp**2).sqrt()
     A = (
@@ -382,8 +382,8 @@ def _v2_prd_arb(phi: flint.arb, g: flint.arb, gp: flint.arb, mu: flint.arb) -> f
 
 
 def _smeft_ultrasoft_params(T: float, Lambda: float, mu3: float | None = None) -> dict:
-    """Croon et al. (2009.10080v2) / 2601.05793v2 Eqs. (1220)-(1332) 3D ultrasoft SMEFT matching (tree 4D->MSbar input)."""
-    # PDG central values (tree-level matching as in 2601.05793v2 Eqs. (1085)-(1093))
+    """Croon et al. (2009.10080) / 2601.05793v2 Eqs. (A.17)-(A.32) 3D ultrasoft SMEFT matching (tree 4D->MSbar input)."""
+    # PDG central values (tree-level matching as in 2601.05793v2 Eq. (A.3))
     GF = 1.1663787e-5
     MW = 80.379
     MZ = 91.1876

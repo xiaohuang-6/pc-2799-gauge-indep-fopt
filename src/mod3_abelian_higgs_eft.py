@@ -428,7 +428,7 @@ class AbelianHiggs3DEFT:
             n_valid += 1
             if B_use < min_B:
                 min_B = B_use
-            # Prefactor A_0(T) = T^4 * (B_0/(2*pi))^(3/2) as in 2612.12486v1 Eq. (1761)
+            # Prefactor A_0(T) = T^4 * (B_0/(2*pi))^(3/2) as in 2612.12486v1 Eq. (74) / (96)
             if B_use > 900.0 or B_use <= 1.0:
                 T_cur -= dT_step
                 continue
@@ -1095,7 +1095,7 @@ def run_mod3(tamper: dict | None = None) -> dict:
         conv_TN_rel = (conv_scan[-1]["T_N"] - conv_scan[0]["T_N"]) / conv_scan[0]["T_N"]
         conv_dp_rel = (conv_scan[-1]["dp_over_p"] - conv_scan[0]["dp_over_p"]) / conv_scan[0]["dp_over_p"]
 
-        # Accuracy checks vs 2612.12486v1 Table III (within 0.2% on T_N, 5% on alpha_N)
+        # Accuracy checks vs 2612.12486v1 Table 3 (within 0.2% on T_N, 5% on alpha_N)
         checks[f"{bp.name}_LO_TN_close_to_pub"] = abs(lo_res["T_N"] - bp.pub_LO["T_N"]) / bp.pub_LO["T_N"] < 0.002
         checks[f"{bp.name}_NLO_TN_close_to_pub"] = abs(nlo_res["T_N"] - bp.pub_NLO["T_N"]) / bp.pub_NLO["T_N"] < 0.002
         checks[f"{bp.name}_LO_alpha_close_to_pub"] = abs(lo_res["alpha_N_1e4"] - bp.pub_LO["alpha_N_1e4"]) / bp.pub_LO["alpha_N_1e4"] < 0.05

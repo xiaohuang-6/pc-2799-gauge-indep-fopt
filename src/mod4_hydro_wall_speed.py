@@ -5,7 +5,7 @@ Implements the local-thermal-equilibrium (LTE) hydrodynamics of Ou & Zhang (arXi
 - Exact phase EOS (p_pm, e_pm, w_pm, s_pm, c_{s,pm}^2) from 3D EFT (LO/NLO) and conventional 1-loop.
 - Exact Rankine-Hugoniot matching across both the wall and the compression shock front.
 - Self-similar bulk fluid ODEs (dv/dzeta, d ln T/dzeta) with temperature-dependent sound speeds.
-- Full-EOS Jouguet speed v_J (1D root search Eq. (A.5)-(A.6)).
+- Full-EOS Jouguet speed v_J (1D root search Eqs. (A4)-(A5)).
 - Deflagration, hybrid (Jouguet-deflagration), and weak-detonation wall-state curves,
   entropy residual R(v_w) = (T_+ gamma_+ - T_- gamma_-)/T_N = 0, and quasistatic stability
   test P_net'(v_*) < 0.
@@ -45,7 +45,7 @@ def _gamma(v: float) -> float:
 def _wall_match_given_minus(eos_p, eos_m, Tm: float, vm: float) -> tuple[float, float] | None:
     """Given broken-phase wall-frame (Tm, vm), solve Rankine-Hugoniot for symmetric-phase (Tp, vp).
 
-    From Eqs. (02_13):
+    From Eq. (16) (label eq:02_13):
       vp * vm = (p_+(Tp) - p_-(Tm)) / (e_+(Tp) - e_-(Tm))
       vp / vm = (e_-(Tm) + p_+(Tp)) / (e_+(Tp) + p_-(Tm))
     Eliminating vp gives exact 1D equation in Tp:
@@ -152,7 +152,7 @@ def _integrate_shock_to_wall(eos_p, vw: float, Tp_wall: float, vp_wall: float, T
 
     def shock_mismatch(v: float, zeta: float, T: float) -> float:
         # Behind shock: (T, v_sh_m = eta(zeta, v)). Ahead shock: (T_N, v_sh_p = zeta).
-        # Matching Eq. (02_14): v_sh_p * v_sh_m = (p_+(T) - p_+(T_N))/(e_+(T) - e_+(T_N))
+        # Matching Eq. (17) (label eq:02_14): v_sh_p * v_sh_m = (p_+(T) - p_+(T_N))/(e_+(T) - e_+(T_N))
         # and v_sh_p / v_sh_m = (e_+(T_N) + p_+(T))/(e_+(T) + p_+(T_N)).
         # Combine to check compatibility with T_N:
         # Using second eq for v_m_pred = zeta * (e(T)+p(T_N)) / (e(T_N)+p(T)), compare with eta(zeta, v)!
@@ -538,7 +538,7 @@ def _quasistatic_dPnet(eos_p, eos_m, T_N: float, v_star: float, branch: str, dv:
 
 
 def two_param_lte_fit(alpha_N: float, Psi_N: float) -> dict[str, float]:
-    """Closed-form two-parameter LTE fit of Ai et al. (2023) (2612.12486v1 Eqs. (646)-(661))."""
+    """Closed-form two-parameter LTE fit of Ai et al. (2023) (2612.12486v1 Eqs. (42)-(45))."""
     v_low = math.sqrt((3.0 * alpha_N + Psi_N - 1.0) / (2.0 * (2.0 - 3.0 * Psi_N + Psi_N**3)))
     v_J_star = (1.0 + math.sqrt(3.0 * alpha_N * alpha_N + 2.0 * alpha_N)) / (math.sqrt(3.0) * (1.0 + alpha_N))
     v_high = v_J_star * (1.0 - 0.2233 * ((1.0 - Psi_N) ** 1.704) / alpha_N)

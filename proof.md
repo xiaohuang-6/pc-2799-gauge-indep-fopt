@@ -13,23 +13,23 @@
   - The `BP1` and `BP2` benchmark inputs (`Table 2`), 3D EFT LO/NLO nucleation observables, and all four full-EOS LTE wall velocities (`Table 3`: `BP1` LO `0.57981`, `BP1` NLO `0.57839`, `BP2` LO `0.58303`, `BP2` NLO `0.57966`).
   - The loss of the conventional one-loop `BP2` stable hybrid wall root at small $\xi$: Ou & Zhang explicitly report in Sec. 4.3 (and Sec. 5.3) that no stable $v_w$ exists for $\xi < 0.684$.
   - The conventional one-loop Arnold–Espinosa finite-$\xi$ drifts over $\xi \in [0, 20]$ (their Sec. 4.2).
-  - The surface-term argument for the gauge independence of $\mathcal{B}_1$ (their Sec. 5.2, $\xi_3\partial_{\xi_3}\mathcal{B}_1 = -\frac{4\pi C_g}{T}[r^2\phi'_{b,0}]_0^\infty = 0$; building on Löfgren et al., `arXiv:2112.05472v2`, and Hirvonen et al., `arXiv:2112.08912v2`, and generalized to electroweak by Liu, Qin & Bian, `arXiv:2512.05565v2`).
+  - The surface-term argument for the gauge independence of $\mathcal{B}_1$ (their Sec. 5.2, Eq. (100), $\xi_3\partial_{\xi_3}\mathcal{B}_1 = -\frac{4\pi C_g}{T}[r^2\phi'_{b,0}]_0^\infty = 0$; building on Löfgren et al., `arXiv:2112.05472v2`, and Hirvonen et al., `arXiv:2112.08912v2`, and generalized to electroweak by Liu, Qin & Bian, `arXiv:2512.05565v2` Eq. (29)).
   - The strict two-loop $\hbar$-expansion Nielsen cancellation for $\mathcal{F}_\pm(T)$ and the $\mathcal{O}(g_D^4)$ 3D EFT potential Nielsen identity $\xi_3\partial_{\xi_3} U_{\mathrm{NLO}} = -C_g U_{\mathrm{LO},\phi}$ (their Sec. 5.1; following Patel & Ramsey-Musolf, `arXiv:1101.4665v2`).
-- **D. Croon et al., `arXiv:2009.10080` (Eq. (C.18)):** reference $1/\epsilon$ pole used to verify our first-principles $d = 3 - 2\epsilon$ calculation.
+- **D. Croon et al., `arXiv:2009.10080` (Eq. (B.123)):** reference $1/\epsilon$ pole used to verify our first-principles $d = 3 - 2\epsilon$ calculation.
 
 ### 1.2 New contributions in this submission
 
 1. **Substantive erratum in `Phys. Rev. D 114, L031703 (2026)` / `arXiv:2512.05565v2` (`src/mod2_smeft_prd_audit.py`):**
-   - Computing the ultrasoft 3D $SU(2)_L\times U(1)_Y$-Higgs two-loop potential $V_2(\phi;\xi=0,m_h=m_G=0)$ from first principles in $d = 3 - 2\epsilon$ dimensions reproduces the exact $1/\epsilon$ pole and $\overline{\mathrm{MS}}$ mass counterterm of Croon et al. (`arXiv:2009.10080`, Eq. (C.18)) identically:
+   - Computing the ultrasoft 3D $SU(2)_L\times U(1)_Y$-Higgs two-loop potential $V_2(\phi;\xi=0,m_h=m_G=0)$ from first principles in $d = 3 - 2\epsilon$ dimensions reproduces the exact $1/\epsilon$ pole and $\overline{\mathrm{MS}}$ mass counterterm of Croon et al. (`arXiv:2009.10080`, Eq. (B.123)) identically:
      $$\left.V_2^{\mathrm{exact}}\right|_{1/\epsilon} = \frac{\phi^2}{128(4\pi)^2\epsilon}\left(51 g^4 - 18 g^2 g'^2 - 5 g'^4\right).$$
    - Consequently, the exact logarithmic coefficient of $\phi^2 \ln(\phi/\bar\mu)$ is
      $$B_{\mathrm{exact}} = \frac{-51 g^4 + 18 g^2 g'^2 + 5 g'^4}{512\pi^2},$$
-     whereas `arXiv:2512.05565v2` Eq. (360) prints
+     whereas `arXiv:2512.05565v2` Eq. (15) (source L359–L361) prints
      $$B_{\mathrm{PRD}} = \frac{-17 g^4 + 18 g^2 g'^2 + 3 g'^4}{512\pi^2}.$$
      The published $g^4$ term is off by a factor of $3$ (`-17` vs `-51`) and the $g'^4$ term is off by $40\%$ (`+3` vs `+5`), violating 3D $\overline{\mathrm{MS}}$ RG invariance at $\mathcal{O}(g^4\phi^2)$ by $\frac{34 g^4 - 2 g'^4}{512\pi^2}\phi^2$.
-   - The finite part $A_{\mathrm{PRD}}$ (Eqs. (350)–(356)) carries a spurious $\ln(m_W + m_Z)$ term proportional to $(R^2-1)^2(2R^4+15R^2+3)/R^4$ (with $R \equiv m_Z/m_W = c_W^{-1}$), which cancels identically between the `VVS` and `VVV` sunsets at $m_G = 0$, together with incorrect $\ln(2m_W+m_Z)$, $\ln(m_Z)$, $\ln(2)$, and rational terms. At SM couplings $(g,g') = (0.65, 0.35)$ and $\bar\mu = \phi$, even the sign of $V_{\mathrm{NLO}}^0$ flips (`16\pi^2 V_2^{\mathrm{exact}} = [-0.12058547173468737237 \pm 2.06\times 10^{-21}]` vs `16\pi^2 V_2^{\mathrm{PRD}} = [+0.14271353218105624997 \pm 7.33\times 10^{-22}]`).
-   - We also report the counterfactual shift in $\mathcal{B}_1$, $e^{-\Delta\mathcal{B}_1}$, $\beta/H$, and $\bar\mu_3 \in [0.5, 2]T_n$ variation **that the printed formula would produce if inserted into our 3D SMEFT calculation** at $\Lambda = 590, 600, 610\,\mathrm{GeV}$, plus the zero-crossing $\phi_{Z=0}/\phi_0 \in [0.0411, 0.0493]$ where Eq. (380) diverges. This does **not** prove that `arXiv:2512.05565v2` used the printed formula numerically; the effect on the paper's published numerical results is left undetermined.
-   - Meanwhile, $V_{\mathrm{NLO}}^\xi$ (Eq. (339)), $C_{\mathrm{LO}}$ (Eq. (441)), and $Z_{\mathrm{NLO}}$ (Eq. (317)) in `arXiv:2512.05565v2`—and the full $R_\xi$ expression for $Z(\phi;\xi)$ at $\lambda = c_6 = 0$ in `arXiv:2601.05793v2` (lines 1490–1497)—are verified **exact**.
+   - The finite part $A_{\mathrm{PRD}}$ (Eq. (14), source L349–L357) carries a spurious $\ln(m_W + m_Z)$ term proportional to $(R^2-1)^2(2R^4+15R^2+3)/R^4$ (with $R \equiv m_Z/m_W = c_W^{-1}$), which cancels identically between the `VVS` and `VVV` sunsets at $m_G = 0$, together with incorrect $\ln(2m_W+m_Z)$, $\ln(m_Z)$, $\ln(2)$, and rational terms. At SM couplings $(g,g') = (0.65, 0.35)$ and $\bar\mu = \phi$, even the sign of $V_{\mathrm{NLO}}^0$ flips (`16\pi^2 V_2^{\mathrm{exact}} = [-0.12058547173468737237 \pm 2.06\times 10^{-21}]` vs `16\pi^2 V_2^{\mathrm{PRD}} = [+0.14271353218105624997 \pm 7.33\times 10^{-22}]`).
+   - We also report the counterfactual shift in $\mathcal{B}_1$, $e^{-\Delta\mathcal{B}_1}$, $\beta/H$, and $\bar\mu_3 \in [0.5, 2]T_n$ variation **that the printed formula would produce if inserted into our 3D SMEFT calculation** at $\Lambda = 590, 600, 610\,\mathrm{GeV}$, plus the zero-crossing $\phi_{Z=0}/\phi_0 \in [0.0411, 0.0493]$ where Eq. (17) diverges. This does **not** prove that `arXiv:2512.05565v2` used the printed formula numerically; the effect on the paper's published numerical results is left undetermined.
+   - Meanwhile, $V_{\mathrm{NLO}}^\xi$ (Eq. (12)), $C_{\mathrm{LO}}$ (Eq. (26)), and $Z_{\mathrm{NLO}}$ (Eq. (8)) in `arXiv:2512.05565v2`—and the full $R_\xi$ expression for $Z(\phi;\xi)$ at $\lambda = c_6 = 0$ in `arXiv:2601.05793v2` (Eq. (B.19), source L1490–L1497)—are verified **exact**.
 
 2. **3D wave-function derivation, RG checks, finite-$\xi$ error formula, & master-integral errata (`src/mod1_symbolic_nielsen.py`):**
    - First-principles calculation of $Z_{\mathrm{NLO}}(\phi;\xi)$ for both the 3D Abelian Higgs model (including $B_0$) and $SU(2)_L\times U(1)_Y$-Higgs, proving exact cancellation of all $\xi$-dependence at $\mathcal{O}(g)$.
@@ -42,9 +42,9 @@
    - The `BP1`/`BP2` Table 3 wall speeds, the small-$\xi$ loss of the conventional one-loop `BP2` wall root ($\xi < 0.684$ in Ou & Zhang, Sec. 4.3), and the $\mathcal{B}_1$ surface-term argument (Ou & Zhang, Sec. 5.2) are **reproductions** of Ou & Zhang (`arXiv:2612.12486v1`, 8 December 2026), not new results.
 
 4. **Bubble-lifetime distribution & timescale validity (`src/mod5_timescales_jmak.py`):**
-   - Exact Arb certification of $\beta_\nu/\beta_2 = [6^{1/3}\Gamma(4/3)]^{-1}$ and the cubic scale ratio $(\beta_2/\beta_\nu)^3 = 6[\Gamma(4/3)]^3$ (refining the `$\approx \beta_2$` remark in `arXiv:2608.30115v2` Eq. (357)).
+   - 50-dps Arb evaluation of $\beta_\nu/\beta_2 = [6^{1/3}\Gamma(4/3)]^{-1}$ (already given in closed form in `arXiv:2608.30115v2` Eq. (5.7), source L357) and the cubic scale ratio $(\beta_2/\beta_\nu)^3 = 6[\Gamma(4/3)]^3$ (quantifying the trailing `$\approx \beta_2$` remark in Eq. (5.7)).
    - Exact normalization-defect theorem for incomplete transitions ($h(\infty)>0$) and coupled JMAK sweep across exponential, hybrid, Gaussian, and simultaneous regimes documenting the sign flip $\beta_1(t_p) < 0$.
-   - Line-by-line verification of Appendix A errata in `arXiv:2608.30115v2` (and confirmation that $\Pi_{A'} = \frac{5}{12} g^2 T^2$ is exact for $Q_\Phi = 1$, $Q_L = +\frac{1}{2}$, $Q_R = -\frac{1}{2}$).
+   - Line-by-line verification of `arXiv:2608.30115v2` Appendix A errata (Eqs. (A.4), (A.9), (A.10), (A.12), plus Eqs. (3.13) and (5.2)) and confirmation that Eq. (A.17) $\Pi_{A'} = \frac{5}{12} g^2 T^2$ is exact for $Q_\Phi = 1$, $Q_L = +\frac{1}{2}$, $Q_R = -\frac{1}{2}$.
 
 ---
 
@@ -62,7 +62,7 @@ This is checked symbolically in `src/mod1_symbolic_nielsen.py` (`hbar_2loop_F_fo
 
 ### 2.2 Thermal 3D EFT $\mathcal{O}(g_D^4)$ Nielsen identities, surface-term argument *(reproduction)*, & finite-$\xi$ failure
 
-*(The $\mathcal{O}(g_D^4)$ potential/kinetic Nielsen identities and the surface-term argument for the gauge independence of $\mathcal{B}_1$ are **reproductions** of Ou & Zhang, `arXiv:2612.12486v1`, 8 December 2026, Secs. 5.1–5.2 [`eq:V_gi_surface`], building on Löfgren et al., `arXiv:2112.05472v2`, and Hirvonen et al., `arXiv:2112.08912v2`, and generalized to electroweak by Liu, Qin & Bian, `arXiv:2512.05565v2`. What is added here is the explicit finite-$\xi$ direct-minimization error formula $\delta\mathcal{F}_{\mathrm{spurious}}$ below.)*
+*(The $\mathcal{O}(g_D^4)$ potential/kinetic Nielsen identities and the surface-term argument for the gauge independence of $\mathcal{B}_1$ are **reproductions** of Ou & Zhang, `arXiv:2612.12486v1`, 8 December 2026, Secs. 5.1–5.2, Eq. (100), building on Löfgren et al., `arXiv:2112.05472v2`, and Hirvonen et al., `arXiv:2112.08912v2`, and generalized to electroweak by Liu, Qin & Bian, `arXiv:2512.05565v2` Eq. (29). What is added here is the explicit finite-$\xi$ direct-minimization error formula $\delta\mathcal{F}_{\mathrm{spurious}}$ below.)*
 
 In the dimensionally reduced Abelian Higgs model with $\lambda \sim g_D^3$, $\phi \sim T$, $\nabla \sim g_D^{3/2}T$, the leading potential $U_{\mathrm{LO}}(\phi,T)$ is manifestly $\xi_3$-independent, while $U_{\mathrm{NLO}}(\phi,T;\xi_3)$ and $Z_g(\phi,T)$ satisfy
 $$\xi_3 \partial_{\xi_3} U_{\mathrm{NLO}} = -C_g\,\partial_\phi U_{\mathrm{LO}}, \qquad \xi_3 \partial_{\xi_3} Z_g = -2\,\partial_\phi C_g = 0, \qquad C_g = \frac{g_D T \sqrt{\xi_3}}{16\pi}.$$
@@ -85,13 +85,13 @@ $$Z_{g,\mathrm{gauge}}^{\mathrm{3d}} = \frac{g_3}{48\pi\phi_3}\left[\frac{9\xi_3
 plus the temporal adjoint scalar loop $Z_{B_0}^{\mathrm{3d}} = +\frac{h_3^2\phi_3^2}{48\pi(m_D^2 + h_3\phi_3^2)^{3/2}}$.
 In $SU(2)_L\times U(1)_Y$-Higgs, summing $W^+$, $W^-$ ($g_W = g/2$), and $Z$ ($g_Z = \sqrt{g^2+g'^2}/2$) gives
 $$Z_{\mathrm{NLO}}^{\mathrm{EW}} = -\frac{11\left(2g + \sqrt{g^2+g'^2}\right)}{48\pi\phi},$$
-confirming Eq. (317) of `arXiv:2512.05565v2` and Eq. (1502) of `arXiv:2601.05793v2`.
+confirming Eq. (8) of `arXiv:2512.05565v2` (source L317) and Eqs. (3.29) and (B.20) of `arXiv:2601.05793v2` (source L1502).
 
 ### 2.4 Master-integral sign errors in Hirvonen et al. (`arXiv:2112.08912v2`)
 
 Direct evaluation of the $d = 3 - 2\epsilon$ one-loop integrals gives:
-- $I_1^3(m) = \int \frac{d^3p}{(2\pi)^3}\frac{1}{p^2+m^2} = \frac{\Gamma(-1/2)}{8\pi^{3/2}} m = -\frac{m}{4\pi}$ (whereas `arXiv:2112.08912v2` Eq. (B.13) / line 3978 and `arXiv:2601.05793v2` line 1546 print $+\frac{m}{4\pi}$ without the minus sign).
-- $J_1(m_1, m_2) = \int \frac{d^3p}{(2\pi)^3}\frac{1}{(p^2+m_1^2)((p+k)^2+m_2^2)} = \frac{1}{4\pi(m_1+m_2)} - \frac{k^2}{12\pi(m_1+m_2)^3} + \mathcal{O}(k^4)$ (whereas `arXiv:2112.08912v2` Eq. (B.43) / line 4164 prints $+\frac{k^2}{12\pi(m_1+m_2)^3}$, failing the equal-mass limit $J_1(m,m) = I_{SS}(m) = \frac{1}{8\pi m} - \frac{k^2}{96\pi m^3}$).
+- $I_1^3(m) = \int \frac{d^3p}{(2\pi)^3}\frac{1}{p^2+m^2} = \frac{\Gamma(-1/2)}{8\pi^{3/2}} m = -\frac{m}{4\pi}$ (whereas `arXiv:2112.08912v2` Eq. (B.24), source L3978, and `arXiv:2601.05793v2` Eq. (C.3), source L1546, print $+\frac{m}{4\pi}$ without the minus sign).
+- $J_1(m_1, m_2) = \int \frac{d^3p}{(2\pi)^3}\frac{1}{(p^2+m_1^2)((p+k)^2+m_2^2)} = \frac{1}{4\pi(m_1+m_2)} - \frac{k^2}{12\pi(m_1+m_2)^3} + \mathcal{O}(k^4)$ (whereas `arXiv:2112.08912v2` Eq. (B.36), source L4164, prints $+\frac{k^2}{12\pi(m_1+m_2)^3}$, failing the equal-mass limit $J_1(m,m) = I_{SS}(m) = \frac{1}{8\pi m} - \frac{k^2}{96\pi m^3}$).
 
 ---
 
@@ -99,9 +99,9 @@ Direct evaluation of the $d = 3 - 2\epsilon$ one-loop integrals gives:
 
 In `arXiv:2512.05565v2` (`sources[2]` of `PC-2799`), the ultrasoft 3D SMEFT potential at $\lambda\sim g^3$ is decomposed as $V_{\mathrm{NLO}} = V_{\mathrm{NLO}}^0 + \sqrt{\xi}\, V_{\mathrm{NLO}}^\xi$, with $V_{\mathrm{NLO}}^0 = A\phi^2 + B\phi^2\ln(\phi/\bar\mu)$. We compute $V_2^{\mathrm{ultrasoft}}(\phi;\xi=0,m_h=m_G=0)$ directly from the `VSS`, `VGG`, `VVS`, and `VVV` topologies in $d=3-2\epsilon$ dimensions (checking `D_VVS(m,0,0)/H(m,0,0) = \frac{3}{4}(d-1) + \mathcal{O}(\epsilon^2)` and `D_VVV(1,1,R)` from raw tensor contraction at $R \in \{1, 3/2, 2\}$):
 
-- **Exact pole cross-check:** $\left.V_2^{\mathrm{exact}}\right|_{1/\epsilon} = \frac{\phi^2}{128(4\pi)^2\epsilon}(51 g^4 - 18 g^2 g'^2 - 5 g'^4)$, matching $\frac{1}{2}\delta\bar\mu_{h,3}^2\phi^2$ in Croon et al. (`arXiv:2009.10080v2`, Eq. (C.18) / line 4353) with zero residual for all $(g, g')$.
+- **Exact pole cross-check:** $\left.V_2^{\mathrm{exact}}\right|_{1/\epsilon} = \frac{\phi^2}{128(4\pi)^2\epsilon}(51 g^4 - 18 g^2 g'^2 - 5 g'^4)$, matching $\frac{1}{2}\delta\bar\mu_{h,3}^2\phi^2$ in Croon et al. (`arXiv:2009.10080`, Eq. (B.123), source L4353) with zero residual for all $(g, g')$.
 - **Exact $U(1)_Y$ doublet limit ($g\to 0$, $g' = 2g_D$):** $B_{\mathrm{exact}} = \frac{5}{2}\frac{g_D^4}{(4\pi)^2} = \frac{5 g'^4}{512\pi^2}$ (sum of `VVS` $= \frac{3}{2}$ and two complex-scalar `VSS` loops $= 2\times\frac{1}{2}=1$).
-- **Exact discrepancy table vs `arXiv:2512.05565v2` Eqs. (350)–(360):**
+- **Exact discrepancy table vs `arXiv:2512.05565v2` Eqs. (13)–(15) (source L343–L361; $A$ in Eq. (14), $B$ in Eq. (15)):**
 
 | Quantity (units of $g^4\phi^2/(1024\pi^2)$ except $B$) | Exact 3D $d=3-2\epsilon$ | `arXiv:2512.05565v2` |
 |---|---|---|
@@ -113,7 +113,7 @@ In `arXiv:2512.05565v2` (`sources[2]` of `PC-2799`), the ultrasoft 3D SMEFT pote
 
 #### Certified Arb evaluations at $(g, g') = (0.65, 0.35)$, $\phi = \bar\mu = 1$ (normalized by $16\pi^2$)
 
-| Limit | Exact 3D $d=3-2\epsilon$ (Arb ball) | `arXiv:2512.05565v2` Eqs. (350)–(360) (Arb ball) |
+| Limit | Exact 3D $d=3-2\epsilon$ (Arb ball) | `arXiv:2512.05565v2` Eqs. (13)–(15) (Arb ball) |
 |---|---|---|
 | SM $(0.65, 0.35)$ | `[-0.12058547173468737237 +/- 2.06e-21]` | `[0.14271353218105624997 +/- 7.33e-22]` (sign flip) |
 | Pure $SU(2)$ $(0.65, 10^{-6})$ | `[-0.10640296285680348608 +/- 3.23e-21]` | `[0.17910654163595138191 +/- 1.89e-21]` (sign flip) |
@@ -129,14 +129,14 @@ In `arXiv:2512.05565v2` (`sources[2]` of `PC-2799`), the ultrasoft 3D SMEFT pote
 | 600 | 75.350 | 207.0659 | $-10.4252$ | $+3.7434$ | $-56.6407$ | $+14.1686$ | $7.02\times 10^{-7}$ | 862.1 / 1051.4 | 15.7263 / 6.4984 | 0.0454 |
 | 610 | 79.804 | 217.0753 | $-13.7015$ | $+5.3419$ | $-63.3737$ | $+19.0434$ | $5.36\times 10^{-9}$ | 1197.3 / 1537.4 | 19.9728 / 7.0783 | 0.0493 |
 
-**Important scoping note:** The shifts above quantify **only the counterfactual effect that the printed $V_{\mathrm{NLO}}^0$ formula (Eqs. (350)–(360)) would have if inserted into our own 3D SMEFT calculation** at fixed $T_n$ (flipping the sign of $\mathcal{B}_1^V$, shifting $\mathcal{B}_1$ upward by $+10.15$ to $+19.04$, suppressing $e^{-\mathcal{B}}$ by $3.93\times 10^{-5}$ to $5.36\times 10^{-9}$, shifting $\beta/H$ upward by $+17\%$ to $+28\%$, and understating residual $\bar\mu_3 \in [0.5, 2]T_n$ variation by more than $2\times$). Because `arXiv:2512.05565v2` provides plotted curves without tabulated numerical values or public source code, this does **not** prove that the paper's numerical calculations used the printed erroneous expression rather than a correct internal expression; **the effect on the published numerical results of `arXiv:2512.05565v2` is left undetermined.** Separately, the exact zero-crossing $\phi_{Z=0}$ sits at $4.1\%$–$4.9\%$ of the bounce center value $\phi_0$, directly inside the bubble tail where Eq. (380) diverges.
+**Important scoping note:** The shifts above quantify **only the counterfactual effect that the printed $V_{\mathrm{NLO}}^0$ formula (Eqs. (13)–(15), with $B$ in Eq. (15)) would have if inserted into our own 3D SMEFT calculation** at fixed $T_n$ (flipping the sign of $\mathcal{B}_1^V$, shifting $\mathcal{B}_1$ upward by $+10.15$ to $+19.04$, suppressing $e^{-\mathcal{B}}$ by $3.93\times 10^{-5}$ to $5.36\times 10^{-9}$, shifting $\beta/H$ upward by $+17\%$ to $+28\%$, and understating residual $\bar\mu_3 \in [0.5, 2]T_n$ variation by more than $2\times$). Because `arXiv:2512.05565v2` provides plotted curves without tabulated numerical values or public source code, this does **not** prove that the paper's numerical calculations used the printed erroneous expression rather than a correct internal expression; **the effect on the published numerical results of `arXiv:2512.05565v2` is left undetermined.** Separately, the exact zero-crossing $\phi_{Z=0}$ sits at $4.1\%$–$4.9\%$ of the bounce center value $\phi_0$, directly inside the bubble tail where Eq. (17) diverges.
 
 ### Additional verified errata in `arXiv:2512.05565v2` and companion `arXiv:2601.05793v2`
 
-- **Invalid traditional bounce approximation (`2512.05565v2` Eq. (380), `2601.05793v2` Eq. (822)):** Dropping $\frac{1}{2}Z'(\phi)(\nabla\phi)^2$ to write $\nabla^2\phi = V'/Z(\phi)$ is invalid across the bubble wall/tail because $Z'(\phi) = +\frac{11(2g+\sqrt{g^2+g'^2})}{48\pi\phi^2}$ diverges as $\phi\to 0^+$ and $Z(\phi)$ crosses zero at $\phi_* = \frac{11(2g+\sqrt{g^2+g'^2})}{48\pi} > 0$. (Their strict $\mathcal{B}_0+\mathcal{B}_1$ expansion correctly uses the LO bounce $\phi_b$, avoiding this singularity.)
-- **`2512.05565v2` main line 292 & Supplemental Material line 297:** Ghost matrix entry $M = \partial^2 + \frac{g'^2}{4}(H^\dagger\Phi_0 + \Phi_0^\dagger H)$ omits the factor $\xi$ (present in $M^{ab}, M^a, M^b$).
-- **`2512.05565v2` Supplemental Material lines 302 vs 247/321:** Opposite sign convention in $D_\mu^{ab} = \partial_\mu\delta^{ab} - g f^{abc} A_\mu^c$ vs $W_{\mu\nu}^a = \partial_\mu A_\nu^a - \partial_\nu A_\mu^a + g\epsilon^{abc} A_\mu^b A_\nu^c$ and $D_i A_0^a = \partial_i A_0^a + g f^{abc} A_i^b A_0^c$. Line 456 omits `=` in $C_{J G c_Z}$.
-- **`2601.05793v2`:** Line 540 prints $(p^2 - m_{cZ}^2)^{-1}$ (sign error; should be $+m_{cZ}^2$) and mixes $m_B/m_W$ labels; line 697 prints $+\,C\,\partial_\phi V$ (opposite sign to line 475); lines 721, 729 print $V_2$ in place of $V_3$; line 771 omits the square on $v_{(1)}^2$; line 1893 divides $\kappa_{1,2,3}$ by $T$ instead of multiplying by $T$ and prints $-271/27$ instead of $1/3 - 380/27 = -371/27$ for $\kappa_2$.
+- **Invalid traditional bounce approximation (`2512.05565v2` Eq. (17), `2601.05793v2` Eq. (5.3)):** Dropping $\frac{1}{2}Z'(\phi)(\nabla\phi)^2$ to write $\nabla^2\phi = V'/Z(\phi)$ is invalid across the bubble wall/tail because $Z'(\phi) = +\frac{11(2g+\sqrt{g^2+g'^2})}{48\pi\phi^2}$ diverges as $\phi\to 0^+$ and $Z(\phi)$ crosses zero at $\phi_* = \frac{11(2g+\sqrt{g^2+g'^2})}{48\pi} > 0$. (Their strict $\mathcal{B}_0+\mathcal{B}_1$ expansion correctly uses the LO bounce $\phi_b$, avoiding this singularity.)
+- **`2512.05565v2` main Eq. (5) (L292) & Supplemental Material Eq. (41) (SM L297):** Ghost matrix entry $M = \partial^2 + \frac{g'^2}{4}(H^\dagger\Phi_0 + \Phi_0^\dagger H)$ omits the factor $\xi$ (present in $M^{ab}, M^a, M^b$).
+- **`2512.05565v2` Supplemental Material Eq. (42) (SM L302) vs Eqs. (44)–(45) (SM L312–L321):** Opposite sign convention in $D_\mu^{ab} = \partial_\mu\delta^{ab} - g f^{abc} A_\mu^c$ vs $W_{ij}^a = \partial_i A_j^a - \partial_j A_i^a + g\epsilon^{abc} A_i^b A_j^c$ and $D_i A_0^a = \partial_i A_0^a + g f^{abc} A_i^b A_0^c$. SM Eq. (60) (SM L456) omits `=` in $C_{J G c_Z}$.
+- **`2601.05793v2`:** Eq. (3.16) (L540) prints $(p^2 - m_{cZ}^2)^{-1}$ (sign error; should be $+m_{cZ}^2$) and mixes $m_B/m_W$ labels; Eq. (4.11) (L697) prints $+\,C\,\partial_\phi V$ (opposite sign to Eq. (3.5), L475); Eqs. (4.16) and (4.18) (L721, L729) print $V_2$ in place of $V_3$; Eq. (4.23) (L771) omits the square on $v_{(1)}^2$; Eq. (C.79) (L1893) divides $\kappa_{1,2,3}$ by $T$ instead of multiplying by $T$ and prints $-271/27$ instead of $1/3 - 380/27 = -371/27$ for $\kappa_2$. *(Note: `arXiv:2601.05793v2` uses section-based equation numbering, e.g., `(3.16)`, `(4.11)`, `(5.3)`, `(B.19)`, `(B.20)`, `(C.3)`, `(C.79)`, with Appendix D ending at `(D.124)` and Appendix E at `(E.12)`.)*
 
 ---
 
@@ -188,7 +188,7 @@ Thus $\nu(t_L)$ is properly normalized if and only if $h(\infty) = 0$ (complete 
 
 For $\nu_{\mathrm{sim}}(\tilde t) = \frac{1}{2}\tilde t^2 e^{-\tilde t^3/6}$ with $\tilde t = \beta_2 t_L$, substituting $u = \tilde t^3/6$ yields $\langle \tilde t\rangle = 6^{1/3}\Gamma(4/3) = [1.622651459449668641839 \pm 8.66\times 10^{-23}]$, so
 $$\frac{\beta_\nu}{\beta_2} = [0.6162752907757255632541 \pm 1.80\times 10^{-23}], \qquad \left(\frac{\beta_2}{\beta_\nu}\right)^3 = [4.272437656132376375863 \pm 2.86\times 10^{-22}],$$
-a $>4.27\times$ factor in the cubic GW scale $(R_*\beta)^3$ (refining the `$\approx \beta_2$` wording of `arXiv:2608.30115v2` Eq. (357)).
+a $>4.27\times$ factor in the cubic GW scale $(R_*\beta)^3$, quantifying the trailing `$\approx \beta_2$` remark appended to the exact closed form $\left[6^{1/3}\Gamma(4/3)\right]^{-1}\beta_2$ already printed in `arXiv:2608.30115v2` Eq. (5.7) (the 32nd numbered equation overall; source L357).
 
 | JMAK regime | $h(\infty)$ | $\int_0^\infty \nu\,dt_L$ | $1 - \text{defect}_{\mathrm{exact}}$ | $\beta_1(t_p)$ | $\beta_\nu$ | $\beta_{\mathrm{eff}}$ |
 |---|---|---|---|---|---|---|
@@ -200,14 +200,14 @@ a $>4.27\times$ factor in the cubic GW scale $(R_*\beta)^3$ (refining the `$\app
 | Gaussian ($\log_{10}\Gamma_m = -0.5$) | $\approx 0$ | `0.99999` | `1.00000` | **`-0.643`** (sign flip) | `+0.644` | `0.879` |
 | Simultaneous limit ($\sigma = 0.08$) | $\approx 0$ | — | — | — | `1.09179` | $\beta_\nu/\beta_{\mathrm{sim}} = 0.62122$ (exact `0.61628`) |
 
-Verified errata in `arXiv:2608.30115v2`:
-- Line 228: ODE index range prints $1 < n \le 3$ (omits $n = 1$; should be $1 \le n \le 3$).
-- Line 297: upper limit of $n(t)$ prints $t_n$ instead of $t$.
-- Eq. (429): xSM CP-even scalar mass matrix prints $\frac{1}{2}\lambda_{hs}^2\phi_{s,h}^2$ instead of $\frac{1}{2}\lambda_{hs}\phi_{s,h}^2$.
-- Eq. (453): thermal statistic factor prints $(-1)^{s_i}$ (imaginary for fermions $s_i = \frac{1}{2}$) instead of $(-1)^{2 s_i}$.
-- Eq. (457): $J_{B/F}$ integral mixes dummy variables $y$ and $k$.
-- Eq. (473): $\Pi_h(T)$ prints $2\lambda_s$ instead of $2\lambda_{hs}$.
-- **Confirmed exact:** Eq. (483) $\Pi_{A'}(T) = \frac{5}{12} g^2 T^2$ equals $\left(\frac{1}{3}\cdot 1^2 + \frac{1}{6}\big((\frac{1}{2})^2 + (-\frac{1}{2})^2\big)\right)g^2 T^2 = \frac{5}{12}g^2 T^2$ for complex scalar charge $Q_\Phi = 1$ and Weyl fermion charges $Q_L = +\frac{1}{2}, Q_R = -\frac{1}{2}$.
+Verified errata in `arXiv:2608.30115v2` *(printed section-based equation numbers from the arXiv v2 PDF; source line numbers given as `L<num>`)*:
+- Eq. (3.13) (L228): ODE index range prints $1 < n \le 3$ (omits $n = 1$; should be $1 \le n \le 3$).
+- Eq. (5.2) (L297): upper limit of $n(t)$ prints $t_n$ instead of $t$.
+- Eq. (A.4) (L429): xSM CP-even scalar mass matrix prints $\frac{1}{2}\lambda_{hs}^2\phi_{s,h}^2$ instead of $\frac{1}{2}\lambda_{hs}\phi_{s,h}^2$.
+- Eq. (A.9) (L453): thermal statistic factor prints $(-1)^{s_i}$ (imaginary for fermions $s_i = \frac{1}{2}$) instead of $(-1)^{2 s_i}$.
+- Eq. (A.10) (L457): $J_{B/F}$ integral mixes dummy variables $y$ and $k$.
+- Eq. (A.12) (L473): $\Pi_h(T)$ prints $2\lambda_s$ instead of $2\lambda_{hs}$.
+- **Confirmed exact:** Eq. (A.17) (L483) $\Pi_{A'}(T) = \frac{5}{12} g^2 T^2$ equals $\left(\frac{1}{3}\cdot 1^2 + \frac{1}{6}\big((\frac{1}{2})^2 + (-\frac{1}{2})^2\big)\right)g^2 T^2 = \frac{5}{12}g^2 T^2$ for complex scalar charge $Q_\Phi = 1$ and Weyl fermion charges $Q_L = +\frac{1}{2}, Q_R = -\frac{1}{2}$.
 
 ---
 
@@ -216,7 +216,7 @@ Verified errata in `arXiv:2608.30115v2`:
 - Strictly a **partial result** on `PC-002799`: full gauge independence of the statistical/dynamical fluctuation prefactor $A_{\mathrm{stat}}\cdot A_{\mathrm{dyn}}$ in 3D thermal SMEFT, non-equilibrium $W/Z$/gluon collision-kernel gauge independence beyond LTE, higher-order $\mathcal{O}(\xi)$ and $\mathcal{O}(g^5)$ derivative terms, non-perturbative magnetic-sector physics (Linde problem), and formal proof-assistant verification remain open.
 - Conventional 1-loop scans in `src/mod3_abelian_higgs_eft.py` replicate the Arnold–Espinosa one-loop prescription of `arXiv:2612.12486v1`; full 4D non-zero Matsubara two-loop sum-integrals (as in Sec. 3.3 of `arXiv:2612.12486v1`) are not re-evaluated.
 - All `python-flint` Arb balls provide rigorous outward-rounded arithmetic on the stated expressions; ODE shooting (`DOP853`) and numerical quadrature (`scipy.integrate.quad`) are verified by tolerances, boundary-term checks, and independent agreement with published benchmarks, not interval ODE enclosures.
-- The `arXiv:2512.05565v2` bounce-action, nucleation-rate, $\beta/H$, and $\bar\mu_3$-variation shifts test only the counterfactual effect of inserting the printed Eqs. (350)–(360) formula into our own 3D SMEFT calculation; whether the paper's published plots used that printed formula numerically (and hence any effect on the paper's published numerical results) is left undetermined.
+- The `arXiv:2512.05565v2` bounce-action, nucleation-rate, $\beta/H$, and $\bar\mu_3$-variation shifts test only the counterfactual effect of inserting the printed Eqs. (13)–(15) formula (with $B$ in Eq. (15)) into our own 3D SMEFT calculation; whether the paper's published plots used that printed formula numerically (and hence any effect on the paper's published numerical results) is left undetermined.
 
 ---
 

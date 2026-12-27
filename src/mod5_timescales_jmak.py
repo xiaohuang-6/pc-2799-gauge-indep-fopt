@@ -2,25 +2,26 @@
 
 Addresses the slow / supercooled transition open clause of PC-2799 and rigorously verifies
 Searle & Balazs (arXiv:2608.30115v2, Aug 2026):
-1. Outward-rounded Arb certification of exact simultaneous/Gaussian lifetime-distribution
-   moment ratio: beta_nu / beta_2 = [6^(1/3) * Gamma(4/3)]^(-1) = 0.61627529077572556325...
-   (NOT ~1; (beta_2 / beta_nu)^3 = 4.2724376561323763759..., a >4x factor in (R_* beta)^3!).
+1. Outward-rounded Arb certification of the exact Gaussian/simultaneous lifetime-distribution
+   moment ratio already given in closed form in 2608.30115v2 Eq. (5.7) (32nd eq. overall, L357):
+   beta_nu / beta_2 = [6^(1/3) * Gamma(4/3)]^(-1) = 0.61627529077572556325...
+   (showing the trailing `~ beta_2` remark shifts (R_* beta)^3 by (beta_2 / beta_nu)^3 = 4.2724376561323763759...).
 2. Exact normalization theorem for nu(t_L):
    int_0^infty nu(t_L) dt_L = 1 - (h(infty) / N_infty) * int_{t_0}^infty Gamma(t_n) a(t_n)^3 dt_n,
    certified both for complete transitions (h(infty)=0) and eternally inflating / incomplete
    transitions (h(infty)>0, where nu(t_L) is strictly sub-normalized!).
 3. Exact coupled Friedmann-JMAK ODE integration (with corrected index range 1 <= n <= 3,
-   fixing the typo 1 < n <= 3 in 2608.30115v2 Eq. (228)) across:
+   fixing the typo 1 < n <= 3 in 2608.30115v2 Eq. (3.13), source L228) across:
    - Rapid exponential nucleation: verifying beta_nu / beta_1 -> 1.
    - Minimum-action (Gaussian) nucleation Gamma(t) = Gamma_m exp(-1/2 beta_2^2 (t - t_m)^2)
      across Gamma_m / H^4 in {1e6, 1e2, 3.0, 1.2}, pinpointing the exact breakdown of
      single-timescale beta_1 (including beta_1 <= 0 sign flip for t_p > t_m!) and verifying
      smooth convergence to beta_nu / beta_2 -> [6^(1/3) Gamma(4/3)]^(-1).
 4. Exact SymPy/algebraic verification of 2608.30115v2 Appendix A errata:
-   - Eq. (429) xSM CP-even mass matrix uses lambda_{hs}^2 instead of lambda_{hs}.
-   - Eq. (453) thermal factor (-1)^{s_i} (imaginary for s_i = 1/2!) instead of (-1)^{2 s_i}.
-   - Eq. (473) Pi_h includes 2 lambda_s instead of 2 lambda_{hs}.
-   - Eq. (483) Pi_{A'} = (5/12) g^2 T^2 confirmed EXACT for Q_phi = 1, Q_L = +1/2, Q_R = -1/2!
+   - Eq. (A.4) (source L429): xSM CP-even mass matrix uses lambda_{hs}^2 instead of lambda_{hs}.
+   - Eq. (A.9) (source L453): thermal factor (-1)^{s_i} (imaginary for s_i = 1/2!) instead of (-1)^{2 s_i}.
+   - Eq. (A.12) (source L473): Pi_h includes 2 lambda_s instead of 2 lambda_{hs}.
+   - Eq. (A.17) (source L483): Pi_{A'} = (5/12) g^2 T^2 confirmed EXACT for Q_phi = 1, Q_L = +1/2, Q_R = -1/2!
 """
 
 from __future__ import annotations
@@ -119,7 +120,7 @@ def _check_2608_appendix_errata() -> dict[str, bool]:
     """Symbolic verification of 2608.30115v2 Appendix A equations."""
     lam_h, lam_s, lam_hs, muh, mus, vh, vs = sp.symbols("lam_h lam_s lam_hs muh mus vh vs", real=True)
     ph, ps = sp.symbols("ph ps", real=True)
-    # Potential Eq. (91) of 2608.30115v2 (with H^dag H = ph^2/2, S = ps):
+    # Potential Eq. (2.1) (source L91) of 2608.30115v2 (with H^dag H = ph^2/2, S = ps):
     V_xsm = -sp.Rational(1, 2) * muh**2 * ph**2 + sp.Rational(1, 4) * lam_h * ph**4 - sp.Rational(1, 2) * mus**2 * ps**2 + sp.Rational(1, 4) * lam_s * ps**4 + sp.Rational(1, 4) * lam_hs * ph**2 * ps**2
     M_exact = sp.hessian(V_xsm, (ph, ps))
     M_pub = sp.Matrix([
@@ -132,11 +133,11 @@ def _check_2608_appendix_errata() -> dict[str, bool]:
     #   h: dm^2/dph^2 = 3 lam_h; G^0, G^+-(3): dm^2/dph^2 = lam_h; s: dm^2/dph^2 = lam_hs/2
     #   Scalar contribution to Pi_h = T^2/12 * (3 lam_h + 3 lam_h + lam_hs/2) = T^2/48 * (24 lam_h + 2 lam_hs)!
     Pi_h_scalar_exact = (3 * lam_h + 3 * lam_h + lam_hs / 2) / 12
-    Pi_h_scalar_pub = (24 * lam_h + 2 * lam_s) / 48  # Eq. (473) has 2 lam_s instead of 2 lam_hs!
+    Pi_h_scalar_pub = (24 * lam_h + 2 * lam_s) / 48  # Eq. (A.12) (source L473) has 2 lam_s instead of 2 lam_hs!
     err_Pi_h = sp.simplify(Pi_h_scalar_exact - Pi_h_scalar_pub) != 0
-    # Eq. (453): (-1)^{s_i} for s_i = 1/2 is i (purely imaginary), not -1 = (-1)^{2 s_i}!
+    # Eq. (A.9) (source L453): (-1)^{s_i} for s_i = 1/2 is i (purely imaginary), not -1 = (-1)^{2 s_i}!
     err_fermion_sign = (sp.simplify((-1) ** sp.Rational(1, 2)) == sp.I) and ((-1) ** (2 * sp.Rational(1, 2)) == -1)
-    # Eq. (483): Debye mass Pi_{A'} in conformal U(1) with Q_phi=1 complex scalar, 2 Weyl fermions Q_L=+1/2, Q_R=-1/2
+    # Eq. (A.17) (source L483): Debye mass Pi_{A'} in conformal U(1) with Q_phi=1 complex scalar, 2 Weyl fermions Q_L=+1/2, Q_R=-1/2
     # Pi_D = T^2 * g^2 * (1/3 * sum_complex_scalars Q_s^2 + 1/6 * sum_Weyl_fermions Q_f^2)
     Pi_Ap_exact = sp.Rational(1, 3) * (1**2) + sp.Rational(1, 6) * (sp.Rational(1, 2) ** 2 + (-sp.Rational(1, 2)) ** 2)
     Pi_Ap_confirmed = (Pi_Ap_exact == sp.Rational(5, 12))
