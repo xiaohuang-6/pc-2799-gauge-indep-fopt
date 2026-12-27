@@ -1,11 +1,16 @@
-"""Module 3: Dark-sector U(1)_D Abelian Higgs 3D EFT & conventional 1-loop finite-xi audit.
+"""Module 3: Dark-sector U(1)_D Abelian Higgs 3D EFT reproduction & auxiliary Arb/scale checks.
 
-Independently replicates and certifies benchmarks BP1 and BP2 from Ou & Zhang (arXiv:2612.12486v1,
-Dec 2026) using Hirvonen et al. (arXiv:2112.08912v2) 3D EFT matching and strict O(g^4) expansion:
-- Outward-rounded python-flint Arb certification of Table II (T_0, Q), F_hard^{LO/NLO}
+Reproduces benchmarks BP1 and BP2 from Ou & Zhang (arXiv:2612.12486v1, 8 December 2026;
+Tables 2 and 3, Sec. 4.2, and Secs. 5.1-5.2) using Hirvonen et al. (arXiv:2112.08912v2) 3D EFT
+matching and strict O(g^4) expansion. Benchmark observables, Table 3 targets, and the B_1
+surface-term gauge-independence argument are REPRODUCTIONS of Ou & Zhang (not new results);
+new checks added here are the 80-dps python-flint Arb certification, explicit Yukawa-tail
+boundary residuals, Q/Q_3 scale-variation bands, and large-xi shifted-minimum handling:
+- Outward-rounded python-flint Arb certification of Table 2 (T_0, Q), F_hard^{LO/NLO}
   (with zeta'(-1)/zeta(-1), zeta'(-3)/zeta(-3), zeta'(2)/zeta(2) computed to 50+ dps in Arb),
   exact gauge invariance of F_pm^{NLO}(T; xi_3), s_pm^{NLO}(T; xi_3), c_{s,pm}^2(T; xi_3)
-  across xi_3 in {0, 0.5, 1, 5, 20}, and exact surface-term gauge invariance of B_1(T; xi_3).
+  across xi_3 in {0, 0.5, 1, 5, 20}, and numerical verification of Ou & Zhang's (2612.12486v1,
+  Sec. 5.2) surface-term argument for B_1(T; xi_3).
 - O(3) critical bubble solver (DOP853 shooting + asymptotic Bessel/Yukawa tail) computing
   B_0(T), B_1(T) (including Z_g), cumulative nucleation criterion N(T_N) = 1, alpha_N, Psi_N,
   beta_1/H, and Q / Q_3 scale-variation truncation uncertainty bands.
@@ -378,7 +383,7 @@ class AbelianHiggs3DEFT:
         B1_V += (8.0 * math.pi * C_g / T) * r_end * r_end * float(dps[-1])
         B1 = B1_V + B1_Z
 
-        # Surface term check: (4*pi*C_g/T) * [r^2 phi_b'(r)]_0^infty
+        # Surface term check (reproducing Ou & Zhang 2612.12486v1, 8 Dec 2026, Sec. 5.2): (4*pi*C_g/T) * [r^2 phi_b'(r)]_0^infty
         surf_end = abs(4.0 * math.pi * C_g / T * r_end * r_end * float(dps[-1]))
         return {
             "valid": True,

@@ -38,6 +38,33 @@ def main() -> int:
     summary = {
         "problem_id": "PC-002799",
         "title": "Gauge-independent thermodynamic, nucleation, and bubble-wall-velocity predictions for cosmological first-order phase transitions",
+        "attribution_and_scope": {
+            "reproductions_credited_to_ou_zhang_2612_12486v1": {
+                "reference": "R. Ou and M. Zhang, arXiv:2612.12486v1 (8 December 2026)",
+                "items": [
+                    "BP1/BP2 3D EFT LO and NLO nucleation parameters and full-EOS LTE wall velocities (their Table 3, tab:VI_gi_values; inputs Table 2, tab:IV_parameters)",
+                    "Loss of the conventional one-loop BP2 stable stationary wall root at small xi (their Sec. 4.3 reports no stable root for xi < 0.684; checked here at xi = 0.0, 0.5 absent vs 1.0, 20.0 present)",
+                    "Surface-term argument for the gauge independence of B_1 (their Sec. 5.2, eq:V_gi_surface; building on Lofgren et al. arXiv:2112.05472v2 and Hirvonen et al. arXiv:2112.08912v2, generalized to EW by Liu, Qin & Bian arXiv:2512.05565v2)",
+                    "Strict two-loop hbar-expansion Nielsen cancellation and O(g_D^4) potential Nielsen identity (their Sec. 5.1; following Patel & Ramsey-Musolf arXiv:1101.4665v2)",
+                    "Conventional one-loop Arnold-Espinosa finite-xi drifts over xi in [0, 20] (their Sec. 4.2)",
+                ],
+            },
+            "new_contributions_in_this_submission": [
+                "First-principles d=3-2*eps derivation of ultrasoft SU(2)_L x U(1)_Y-Higgs V_2(phi; xi=0, m_h=m_G=0) establishing the PRD 114, L031703 (2026) / arXiv:2512.05565v2 Eqs. (350)-(360) erratum (wrong B, RG violation, spurious ln(m_W+m_Z), SM sign flip in Arb), plus phi_{Z=0}/phi_0 crossing and additional text/sign errata in 2512.05565v2 and 2601.05793v2",
+                "First-principles 3D Z_NLO(phi; xi) xi-cancellation checks (including 2601.05793v2 full Z at lambda=c_6=0), 4D/3D RG checks, explicit finite-xi direct-minimization error formula -2 C_g^2 U_LO''(phi_0), and two master-integral sign errata in Hirvonen et al. (arXiv:2112.08912v2)",
+                "Auxiliary 80-dps Arb gauge-invariance certifications, explicit Yukawa-tail boundary residuals, Q/Q_3 scale-variation bands (including Q_3=1.2, 2.0 kappa*T breakdowns), large-xi shifted-minimum diagnostics, and dR/dv_w stability slopes on the BP1/BP2 reproductions",
+                "50-dps Arb-certified JMAK/lifetime moment ratio beta_nu/beta_2, normalization-defect theorem for incomplete transitions, Gaussian minimum-action beta_1(t_p) sign-flip sweep, and Appendix A errata audit of arXiv:2608.30115v2",
+                "Deterministic 16-case adversarial tamper suite and SHA-256 manifest verification",
+            ],
+            "scoping_of_2512_05565v2_smeft_shifts": (
+                "The bounce-action (delta_B1), nucleation-rate (exp(-delta_B1)), beta/H, and mu_bar_3-variation shifts "
+                "reported in mod2.smeft_bounce_impact represent the counterfactual effect that the printed V_NLO^0 formula "
+                "(arXiv:2512.05565v2 Eqs. (350)-(360)) would have if inserted into our own 3D SMEFT calculation; they do "
+                "NOT prove that arXiv:2512.05565v2 used that printed expression numerically (the paper gives only plotted "
+                "curves without tabulated values or public code). The effect on the paper's published numerical results is "
+                "left undetermined."
+            ),
+        },
         "all_physics_passed": all([m1["all_passed"], m2["all_passed"], m3["all_passed"], m4["all_passed"], m5["all_passed"]]),
         "mod1": m1,
         "mod2": m2,
@@ -105,9 +132,10 @@ def main() -> int:
     sm = m2["arb_sm_g065_gp035_norm16pi2"]
     print(f"  SM_g0.65_gp0.35_V2_norm16pi2_exact={sm['exact']}")
     print(f"  SM_g0.65_gp0.35_V2_norm16pi2_prd={sm['prd_2026']}")
+    print("  [counterfactual: effect IF printed 2512.05565v2 V_NLO^0 were used in our SMEFT calc; paper's published results undetermined]")
     for row in m2["smeft_bounce_impact"]:
         print(
-            f"  SMEFT Lambda={row['Lambda']:.0f} GeV: Tn={row['T_n_GeV']:.3f} "
+            f"  SMEFT_IF_PRINTED Lambda={row['Lambda']:.0f} GeV: Tn={row['T_n_GeV']:.3f} "
             f"B0={row['B0']:.4f} B1_exact={row['B1_V_exact']+row['B1_Z']:.4f} "
             f"B1_prd={row['B1_V_prd']+row['B1_Z']:.4f} dB1={row['delta_B1_prd_minus_exact']:.4f} "
             f"dmu_exact={row['mu3_spread_exact_0p5_to_2']:.4f} dmu_prd={row['mu3_spread_prd_0p5_to_2']:.4f} "
@@ -131,6 +159,7 @@ def main() -> int:
             f"  {name}_CONV1L_0_to_20: dTN={rel['T_N']*100:+.3f}% daN={rel['alpha_N']*100:+.3f}% ddp={rel['dp_over_p']*100:+.3f}%"
         )
     print(f"MOD4_HYDRO_WALL_SPEED={m4['all_passed']} ({sum(m4['checks'].values())}/{len(m4['checks'])})")
+    print("  [reproduction of Ou & Zhang arXiv:2612.12486v1 (8 Dec 2026), Table 3 and Sec. 4.3 (no stable BP2 1-loop root for xi<0.684)]")
     for name in ["BP1", "BP2"]:
         for order in ["LO", "NLO"]:
             e = m4["eft_benchmarks"][name][order]

@@ -1,7 +1,7 @@
-"""Module 4: Full-EOS relativistic bubble hydrodynamics & gauge dependence of v_w.
+"""Module 4: Full-EOS relativistic bubble hydrodynamics — reproduction of Ou & Zhang (arXiv:2612.12486v1).
 
-Implements the exact local-thermal-equilibrium (LTE) hydrodynamics of Ou & Zhang (arXiv:2612.12486v1,
-Sec. 2 and Appendix A), without constant-c_s or bag-model approximations:
+Implements the local-thermal-equilibrium (LTE) hydrodynamics of Ou & Zhang (arXiv:2612.12486v1,
+8 December 2026, Sec. 2 and Appendix A), without constant-c_s or bag-model approximations:
 - Exact phase EOS (p_pm, e_pm, w_pm, s_pm, c_{s,pm}^2) from 3D EFT (LO/NLO) and conventional 1-loop.
 - Exact Rankine-Hugoniot matching across both the wall and the compression shock front.
 - Self-similar bulk fluid ODEs (dv/dzeta, d ln T/dzeta) with temperature-dependent sound speeds.
@@ -11,9 +11,10 @@ Sec. 2 and Appendix A), without constant-c_s or bag-model approximations:
   test P_net'(v_*) < 0.
 - Two-parameter fit of Ai et al. (2023) for direct comparison.
 
-Replicates BP1 and BP2 Table III wall velocities of 2612.12486v1 AND demonstrates the exact
-Landau-gauge (xi = 0) spurious disappearance of BP2's stationary hybrid wall in the conventional
-1-loop calculation (versus existence at large xi and in both LO/NLO gauge-independent 3D EFT).
+REPRODUCTION (not a new result): reproduces the BP1 and BP2 LO/NLO Table 3 wall velocities of
+Ou & Zhang (arXiv:2612.12486v1, 8 December 2026) AND reproduces their reported small-xi loss of
+the conventional one-loop BP2 stationary hybrid wall root (Sec. 4.3: no stable root for xi < 0.684;
+here absent at xi = 0.0, 0.5 and present at xi = 1.0, 20.0).
 """
 
 from __future__ import annotations
@@ -581,8 +582,9 @@ def run_mod4(tamper: dict | None = None) -> dict:
             }
         eft_results[bp.name] = bp_out
 
-    # Conventional 1-loop finite-xi wall velocity check for BP2:
-    # Verify exact disappearance of stable stationary root in Landau gauge xi = 0 vs existence at xi = 1, 20!
+    # Reproduction of Ou & Zhang (arXiv:2612.12486v1, 8 Dec 2026, Sec. 4.3):
+    # Conventional 1-loop BP2 loses its stable stationary wall root for xi < 0.684
+    # (here checked at xi = 0.0, 0.5 absent vs xi = 1.0, 20.0 present).
     bp2 = BENCHMARKS[1]
     bp2_conv_vw = {}
     for xi in [0.0, 0.5, 1.0, 20.0]:

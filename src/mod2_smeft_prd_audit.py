@@ -1,4 +1,4 @@
-"""Module 2: First-principles 3D dim-reg SU(2)_L x U(1)_Y-Higgs 2-loop audit of PRL 114, L031703 (2026) / arXiv:2512.05565v2.
+"""Module 2: First-principles 3D dim-reg SU(2)_L x U(1)_Y-Higgs 2-loop audit of PRD 114, L031703 (2026) / arXiv:2512.05565v2.
 
 Proves from scratch in d = 3 - 2*eps dimensions (Landau gauge xi = 0, ultrasoft scale, m_h = m_G = 0):
 1. Exact master integrals D_VSS(m,0,0), D_VGG(m,0,0), D_VVS(m,0,0) (to O(eps)), D_VVS(m1,m2,0),
@@ -12,10 +12,12 @@ Proves from scratch in d = 3 - 2*eps dimensions (Landau gauge xi = 0, ultrasoft 
    - A_PRD has a spurious ln(m_W + m_Z) term proportional to (R^2-1)^2(2R^4+15R^2+3)/R^4
      (which cancels identically between VVS and VVV when m_G = 0), wrong ln(2m_W+m_Z), ln(m_Z),
      ln(2), and rational parts, flipping the sign of V_NLO^0 at SM couplings (g=0.65, g'=0.35, mu=T).
-4. Quantifies the exact Arb-certified numerical impact on 3D SMEFT (Lambda = 570, 590, 600 GeV)
-   bounce action B_0 + B_1, nucleation temperature T_n, transition strength alpha, beta/H,
-   and spurious mu_bar_3 scale dependence, using the 3D SMEFT matching relations of Croon et al.
-   (arXiv:2009.10080v2) / Liu, Qin, Bian (2601.05793v2).
+4. Quantifies the counterfactual effect that the printed V_NLO^0 formula would have IF inserted
+   into our own 3D SMEFT calculation (Lambda = 590, 600, 610 GeV) on bounce action B_0 + B_1,
+   nucleation rate exp(-dB_1), beta/H, and spurious mu_bar_3 scale variation, using the 3D SMEFT
+   matching relations of Croon et al. (arXiv:2009.10080v2) / Liu, Qin, Bian (2601.05793v2).
+   This does NOT establish that the published numerical figures of arXiv:2512.05565v2 used the
+   printed erroneous formula; the effect on the paper's published results is left undetermined.
 5. Proves the breakdown of PRD Eq. (380) / 2601.05793 Eq. (822) bounce approximation
    nabla^2 phi = V'/Z by computing the exact zero-crossing phi_* where Z(phi_*) = 0.
 """
@@ -577,7 +579,11 @@ def _solve_o3_bounce_1d(V_fn, dV_fn, phi_min: float, m_f: float) -> tuple[float,
 
 
 def _smeft_bounce_impact(tamper: dict | None = None) -> list[dict]:
-    """Compare B_0 + B_1, mu3-variation, and Z(phi)=0 crossing using exact vs PRD 2026 V_NLO^0."""
+    """Compare B_0 + B_1, mu3-variation, and Z(phi)=0 crossing if printed PRD 2026 V_NLO^0 were used in our SMEFT setup.
+
+    Note: This tests the counterfactual effect of inserting the printed formula into our own 3D SMEFT
+    calculation; it does not prove that arXiv:2512.05565v2 used the printed formula numerically.
+    """
     tamper = tamper or {}
     flint.ctx.dps = 40
     results = []

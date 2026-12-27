@@ -1,9 +1,15 @@
 """Module 1: Exact symbolic Nielsen-identity, 3D EFT RG, and master-integral proofs.
 
 Covers:
-1. Two-loop strict-hbar Nielsen cancellation for phase free energies F_pm(T) and dF_pm/dT.
-2. 3D EFT O(g^4) Abelian Higgs Nielsen identities (potential, Z_g, entropy, heat capacity,
-   and bounce-action surface-term cancellation xi_3 * dB_1/dxi_3 = 0).
+1. Symbolic machine-check (reproduction, not a new theorem) of two-loop strict-hbar
+   Nielsen cancellation for phase free energies F_pm(T) and dF_pm/dT (cf. Patel &
+   Ramsey-Musolf arXiv:1101.4665v2; Ou & Zhang arXiv:2612.12486v1, 8 December 2026,
+   Sec. 5.1).
+2. Symbolic machine-check (reproduction, not a new theorem) of 3D EFT O(g^4) Abelian
+   Higgs Nielsen identities (potential, Z_g, entropy, heat capacity, and bounce-action
+   surface-term argument xi_3 * dB_1/dxi_3 = 0; cf. Lofgren et al. arXiv:2112.05472v2,
+   Hirvonen et al. arXiv:2112.08912v2, Liu, Qin & Bian arXiv:2512.05565v2, and Ou &
+   Zhang arXiv:2612.12486v1, 8 December 2026, Sec. 5.2).
 3. Exact 4D Q-scale and 3D Q_3-scale RG invariance of the Abelian Higgs 3D EFT
    (matching Eqs. of Hirvonen et al. 2112.08912v2 and Ou & Zhang 2612.12486v1).
 4. First-principles d = 3 - 2*eps calculation of 1-loop wave-function master integrals
@@ -195,7 +201,9 @@ def run_mod1(tamper: dict | None = None) -> dict:
     checks["hbar_2loop_F_form"] = (F2_simplified == 0)
     checks["hbar_2loop_nielsen_cancel"] = (xi_dF2 == 0)
 
-    # 2. Abelian Higgs 3D EFT O(g^4) Nielsen identities (potential, Z_g, entropy, bounce surface term)
+    # 2. Abelian Higgs 3D EFT O(g^4) Nielsen identities (machine-check/reproduction of
+    #    Hirvonen et al. 2112.08912v2 & Ou & Zhang 2612.12486v1, 8 Dec 2026, Secs. 5.1-5.2,
+    #    including the B_1 surface-term argument; cf. Liu et al. 2512.05565v2 for EW).
     gD, lam, mhat2, xi3, Q3, mu = sp.symbols("gD lam mhat2 xi3 Q3 mu", positive=True)
     mX = gD * phi
     mL = sp.sqrt(gD**2 * phi**2 + gD**2 * T**2 / 3)

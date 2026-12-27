@@ -13,9 +13,10 @@ MOD2_SMEFT_PRD_AUDIT=True (10/10)
   prd_spurious_ln_mW_plus_mZ=(R - 1)**2*(R + 1)**2*(2*R**4 + 15*R**2 + 3)/R**4
   SM_g0.65_gp0.35_V2_norm16pi2_exact=[-0.12058547173468737237 +/- 2.06e-21]
   SM_g0.65_gp0.35_V2_norm16pi2_prd=[0.14271353218105624997 +/- 7.33e-22]
-  SMEFT Lambda=590 GeV: Tn=69.879 B0=197.6307 B1_exact=-57.6307 B1_prd=-47.4852 dB1=10.1455 dmu_exact=11.9677 dmu_prd=5.5873 phiZ0/phi0=0.0411
-  SMEFT Lambda=600 GeV: Tn=75.350 B0=207.0659 B1_exact=-67.0659 B1_prd=-52.8973 dB1=14.1686 dmu_exact=15.7263 dmu_prd=6.4984 phiZ0/phi0=0.0454
-  SMEFT Lambda=610 GeV: Tn=79.804 B0=217.0753 B1_exact=-77.0753 B1_prd=-58.0319 dB1=19.0434 dmu_exact=19.9728 dmu_prd=7.0783 phiZ0/phi0=0.0493
+  [counterfactual: effect IF printed 2512.05565v2 V_NLO^0 were used in our SMEFT calc; paper's published results undetermined]
+  SMEFT_IF_PRINTED Lambda=590 GeV: Tn=69.879 B0=197.6307 B1_exact=-57.6307 B1_prd=-47.4852 dB1=10.1455 dmu_exact=11.9677 dmu_prd=5.5873 phiZ0/phi0=0.0411
+  SMEFT_IF_PRINTED Lambda=600 GeV: Tn=75.350 B0=207.0659 B1_exact=-67.0659 B1_prd=-52.8973 dB1=14.1686 dmu_exact=15.7263 dmu_prd=6.4984 phiZ0/phi0=0.0454
+  SMEFT_IF_PRINTED Lambda=610 GeV: Tn=79.804 B0=217.0753 B1_exact=-77.0753 B1_prd=-58.0319 dB1=19.0434 dmu_exact=19.9728 dmu_prd=7.0783 phiZ0/phi0=0.0493
 MOD3_ABELIAN_HIGGS_EFT=True (18/18)
   BP1: Q=3782.999 kappa=0.085818 LO(Tn=544.7746, 1e4a=0.1293, Psi=0.999962, bH=95001.66) NLO(Tn=545.4787, 1e4a=0.1063, Psi=0.999968, bH=147661.06)
   BP1_GI: max_rel_dF_NLO=2.502e-60 max_abs_dB1=1.742e-07 max_surf=1.228e-04
@@ -24,6 +25,7 @@ MOD3_ABELIAN_HIGGS_EFT=True (18/18)
   BP2_GI: max_rel_dF_NLO=2.215e-62 max_abs_dB1=1.467e-07 max_surf=1.359e-04
   BP2_CONV1L_0_to_20: dTN=+0.853% daN=-14.889% ddp=-39.487%
 MOD4_HYDRO_WALL_SPEED=True (11/11)
+  [reproduction of Ou & Zhang arXiv:2612.12486v1 (8 Dec 2026), Table 3 and Sec. 4.3 (no stable BP2 1-loop root for xi<0.684)]
   BP1_LO: v_w=0.57981 (pub=0.57981) v_J=0.57992 fit=0.57995
   BP1_NLO: v_w=0.57839 (pub=0.57839) v_J=0.57957 fit=0.57971
   BP2_LO: v_w=0.58303 (pub=0.58303) v_J=0.58304 fit=0.58278

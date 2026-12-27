@@ -1,4 +1,4 @@
-# PC-2799: Exact Nielsen Identities, Primary-Source Audit of `PRD 114, L031703 (2026)`, 3D-EFT Abelian Higgs Wall Velocities, and Bubble-Lifetime Timescales
+# PC-2799: Primary-Source Audit of `PRD 114, L031703 (2026)`, 3D Wave-Function & Master-Integral Audits, JMAK Timescales, and Reproduced `arXiv:2612.12486v1` Wall Velocities
 
 **Problem:** [PC-002799](https://openrsi.foundation/openrsi-physics/commons/p/PC-002799/) — *Gauge-independent thermodynamic, nucleation, and bubble-wall-velocity predictions for cosmological first-order phase transitions* (`cosmology`, `partially_resolved`)  
 **Author:** Xiao Huang (Duke University, ORCID: [0000-0002-8680-7029](https://orcid.org/0000-0002-8680-7029))  
@@ -6,18 +6,21 @@
 
 ---
 
-## 1. Executive Summary of Verified Results
+## 1. Executive Summary: What Is New vs. Reproduced
 
-1. **Exact symbolic Nielsen identities & 3D wave-function derivation (`src/mod1_symbolic_nielsen.py`):**
-   - Two-loop strict-$\hbar$ cancellation of gauge dependence in $\mathcal{F}_\pm(T)$ and $\partial_T \mathcal{F}_\pm(T)$.
-   - Exact $\mathcal{O}(g_D^4)$ 3D EFT Nielsen identities for $U_{\mathrm{NLO}}$, $Z_g$, and the bounce-action surface term $\xi_3\partial_{\xi_3}\mathcal{B}_1 = -\frac{4\pi C_g}{T}[r^2 \phi'_{b,0}]_0^\infty = 0$.
-   - First-principles calculation of $Z_{\mathrm{NLO}}(\phi;\xi)$ for both the 3D Abelian Higgs model (including $B_0$) and $SU(2)_L\times U(1)_Y$-Higgs, proving exact cancellation of all $\xi$-dependence at $\mathcal{O}(g)$.
-   - Exact 4D $Q$-scale and 3D $Q_3$-scale RG invariance of the Abelian Higgs 3D EFT matching relations ($\hat m^2$, $\hat\lambda$, $\mathcal{F}_{\mathrm{hard}}^{\mathrm{NLO}}$).
-   - Exact finite-$\xi$ failure formula for conventional direct minimization: $\delta\mathcal{F}_{\mathrm{spurious}} = -2 C_g^2 U''_{\mathrm{LO}}(\phi_0) = -\frac{g_D^2 T^2 \xi_3}{128\pi^2} U''_{\mathrm{LO}}(\phi_0) = \mathcal{O}(g_D^5 T^4 \xi_3)$.
-   - Exact verification of 3D master integrals, catching two sign errors in Hirvonen et al. (`arXiv:2112.08912v2`).
+### 1.1 Reproduced from prior work (not new results)
+- **R. Ou and M. Zhang, [`arXiv:2612.12486v1`](https://arxiv.org/abs/2612.12486v1) (8 December 2026):**
+  - The `BP1` and `BP2` benchmark inputs (`Table 2`), 3D EFT LO/NLO nucleation observables, and all four full-EOS LTE wall velocities (`Table 3`: `BP1` LO `0.57981`, `BP1` NLO `0.57839`, `BP2` LO `0.58303`, `BP2` NLO `0.57966`).
+  - The loss of the conventional one-loop `BP2` stable hybrid wall root at small $\xi$: Ou & Zhang explicitly report in Sec. 4.3 (and Sec. 5.3) that no stable $v_w$ exists for $\xi < 0.684$.
+  - The conventional one-loop Arnold–Espinosa finite-$\xi$ drifts over $\xi \in [0, 20]$ (their Sec. 4.2).
+  - The surface-term argument for the gauge independence of $\mathcal{B}_1$ (their Sec. 5.2, $\xi_3\partial_{\xi_3}\mathcal{B}_1 = -\frac{4\pi C_g}{T}[r^2\phi'_{b,0}]_0^\infty = 0$; building on Löfgren et al., `arXiv:2112.05472v2`, and Hirvonen et al., `arXiv:2112.08912v2`, and generalized to electroweak by Liu, Qin & Bian, `arXiv:2512.05565v2`).
+  - The strict two-loop $\hbar$-expansion Nielsen cancellation for $\mathcal{F}_\pm(T)$ and the $\mathcal{O}(g_D^4)$ 3D EFT potential Nielsen identity $\xi_3\partial_{\xi_3} U_{\mathrm{NLO}} = -C_g U_{\mathrm{LO},\phi}$ (their Sec. 5.1; following Patel & Ramsey-Musolf, `arXiv:1101.4665v2`).
+- **D. Croon et al., `arXiv:2009.10080` (Eq. (C.18)):** reference $1/\epsilon$ pole used to verify our first-principles $d = 3 - 2\epsilon$ calculation.
 
-2. **Substantive erratum in `Phys. Rev. D 114, L031703 (2026)` / `arXiv:2512.05565v2` (`src/mod2_smeft_prd_audit.py`):**
-   - Computing the ultrasoft 3D $SU(2)_L\times U(1)_Y$-Higgs two-loop effective potential $V_2(\phi;\xi=0,m_h=m_G=0)$ from first principles in $d = 3 - 2\epsilon$ dimensions reproduces the exact $1/\epsilon$ pole and $\overline{\mathrm{MS}}$ mass counterterm of Croon et al. (`arXiv:2009.10080v2`, Eq. (C.18)) identically:
+### 1.2 New contributions in this submission
+
+1. **Substantive erratum in `Phys. Rev. D 114, L031703 (2026)` / `arXiv:2512.05565v2` (`src/mod2_smeft_prd_audit.py`):**
+   - Computing the ultrasoft 3D $SU(2)_L\times U(1)_Y$-Higgs two-loop potential $V_2(\phi;\xi=0,m_h=m_G=0)$ from first principles in $d = 3 - 2\epsilon$ dimensions reproduces the exact $1/\epsilon$ pole and $\overline{\mathrm{MS}}$ mass counterterm of Croon et al. (`arXiv:2009.10080`, Eq. (C.18)) identically:
      $$\left.V_2^{\mathrm{exact}}\right|_{1/\epsilon} = \frac{\phi^2}{128(4\pi)^2\epsilon}\left(51 g^4 - 18 g^2 g'^2 - 5 g'^4\right).$$
    - Consequently, the exact logarithmic coefficient of $\phi^2 \ln(\phi/\bar\mu)$ is
      $$B_{\mathrm{exact}} = \frac{-51 g^4 + 18 g^2 g'^2 + 5 g'^4}{512\pi^2},$$
@@ -25,11 +28,18 @@
      $$B_{\mathrm{PRD}} = \frac{-17 g^4 + 18 g^2 g'^2 + 3 g'^4}{512\pi^2}.$$
      The published $g^4$ term is off by a factor of $3$ (`-17` vs `-51`) and the $g'^4$ term is off by $40\%$ (`+3` vs `+5`), violating 3D $\overline{\mathrm{MS}}$ RG invariance at $\mathcal{O}(g^4\phi^2)$ by $\frac{34 g^4 - 2 g'^4}{512\pi^2}\phi^2$.
    - The finite part $A_{\mathrm{PRD}}$ (Eqs. (350)–(356)) carries a spurious $\ln(m_W + m_Z)$ term proportional to $(R^2-1)^2(2R^4+15R^2+3)/R^4$ (with $R \equiv m_Z/m_W = c_W^{-1}$), which cancels identically between the `VVS` and `VVV` sunsets at $m_G = 0$, together with incorrect $\ln(2m_W+m_Z)$, $\ln(m_Z)$, $\ln(2)$, and rational terms. At SM couplings $(g,g') = (0.65, 0.35)$ and $\bar\mu = \phi$, even the sign of $V_{\mathrm{NLO}}^0$ flips (`16\pi^2 V_2^{\mathrm{exact}} = [-0.12058547173468737237 \pm 2.06\times 10^{-21}]` vs `16\pi^2 V_2^{\mathrm{PRD}} = [+0.14271353218105624997 \pm 7.33\times 10^{-22}]`).
+   - We also report the counterfactual shift in $\mathcal{B}_1$, $e^{-\Delta\mathcal{B}_1}$, $\beta/H$, and $\bar\mu_3 \in [0.5, 2]T_n$ variation **that the printed formula would produce if inserted into our 3D SMEFT calculation** at $\Lambda = 590, 600, 610\,\mathrm{GeV}$, plus the zero-crossing $\phi_{Z=0}/\phi_0 \in [0.0411, 0.0493]$ where Eq. (380) diverges. This does **not** prove that `arXiv:2512.05565v2` used the printed formula numerically; the effect on the paper's published numerical results is left undetermined.
    - Meanwhile, $V_{\mathrm{NLO}}^\xi$ (Eq. (339)), $C_{\mathrm{LO}}$ (Eq. (441)), and $Z_{\mathrm{NLO}}$ (Eq. (317)) in `arXiv:2512.05565v2`—and the full $R_\xi$ expression for $Z(\phi;\xi)$ at $\lambda = c_6 = 0$ in `arXiv:2601.05793v2` (lines 1490–1497)—are verified **exact**.
 
-3. **Dark-sector $U(1)_D$ Abelian Higgs 3D EFT & finite-$\xi$ wall velocities (`src/mod3_abelian_higgs_eft.py`, `src/mod4_hydro_wall_speed.py`):**
-   - Independent reproduction and `python-flint` Arb certification of `BP1` and `BP2` from Ou & Zhang (`arXiv:2612.12486v1`, Dec 2026), including $Q$ and $Q_3$ scale-variation truncation uncertainty bands, exact gauge invariance of $\mathcal{F}_\pm^{\mathrm{NLO}}$ and $\mathcal{B}_1$ over $\xi_3 \in \{0, 0.5, 1, 5, 20\}$, and full-EOS hydrodynamic wall speeds $v_w$ and Jouguet speeds $v_J$ (with exact quasistatic stability test $P'_{\mathrm{net}}(v_*)<0$).
-   - Direct demonstration of the qualitative finite-$\xi$ failure of conventional one-loop Arnold–Espinosa calculations on `BP2`: spurious loss of the stationary hybrid wall root in Landau gauge ($\xi = 0$ and $\xi = 0.5$) versus existence at $\xi = 1.0$ ($v_w = 0.58306$) and $\xi = 20.0$ ($v_w = 0.58017$), and in both gauge-independent 3D EFT orders (`LO`: $v_w = 0.58303$, `NLO`: $v_w = 0.57966$, matching Table III of `arXiv:2612.12486v1` to all five printed decimal places).
+2. **3D wave-function derivation, RG checks, finite-$\xi$ error formula, & master-integral errata (`src/mod1_symbolic_nielsen.py`):**
+   - First-principles calculation of $Z_{\mathrm{NLO}}(\phi;\xi)$ for both the 3D Abelian Higgs model (including $B_0$) and $SU(2)_L\times U(1)_Y$-Higgs, proving exact cancellation of all $\xi$-dependence at $\mathcal{O}(g)$.
+   - Exact 4D $Q$-scale and 3D $Q_3$-scale RG invariance checks of the Abelian Higgs 3D EFT matching relations ($\hat m^2$, $\hat\lambda$, $\mathcal{F}_{\mathrm{hard}}^{\mathrm{NLO}}$).
+   - Explicit finite-$\xi$ failure formula for conventional direct minimization: $\delta\mathcal{F}_{\mathrm{spurious}} = -2 C_g^2 U''_{\mathrm{LO}}(\phi_0) = -\frac{g_D^2 T^2 \xi_3}{128\pi^2} U''_{\mathrm{LO}}(\phi_0) = \mathcal{O}(g_D^5 T^4 \xi_3)$.
+   - Exact verification of 3D master integrals, catching two sign errors in Hirvonen et al. (`arXiv:2112.08912v2`).
+
+3. **Auxiliary Arb certifications & diagnostics on the `BP1`/`BP2` reproductions (`src/mod3_abelian_higgs_eft.py`, `src/mod4_hydro_wall_speed.py`):**
+   - Adds 80-dps `python-flint` Arb certifications of the matching constants and phase free-energy gauge invariance, explicit Yukawa-tail-completed bounce residuals, $Q$ and $Q_3$ scale-variation bands (including the perturbative breakdowns at $Q_3 = 1.2\kappa T$ and $2.0\kappa T$), large-$\xi$ Arnold–Espinosa ring-term shifted-minimum diagnostics ($\phi_+(T) > 0$), and explicit entropy-slope stability values $d\mathcal{R}/dv_w < 0$.
+   - The `BP1`/`BP2` Table 3 wall speeds, the small-$\xi$ loss of the conventional one-loop `BP2` wall root ($\xi < 0.684$ in Ou & Zhang, Sec. 4.3), and the $\mathcal{B}_1$ surface-term argument (Ou & Zhang, Sec. 5.2) are **reproductions** of Ou & Zhang (`arXiv:2612.12486v1`, 8 December 2026), not new results.
 
 4. **Bubble-lifetime distribution & timescale validity (`src/mod5_timescales_jmak.py`):**
    - Exact Arb certification of $\beta_\nu/\beta_2 = [6^{1/3}\Gamma(4/3)]^{-1}$ and the cubic scale ratio $(\beta_2/\beta_\nu)^3 = 6[\Gamma(4/3)]^3$ (refining the `$\approx \beta_2$` remark in `arXiv:2608.30115v2` Eq. (357)).
@@ -40,7 +50,9 @@
 
 ## 2. Exact Nielsen-Identity & Wave-Function Theorems
 
-### 2.1 Strict two-loop $\hbar$-expansion cancellation
+### 2.1 Strict two-loop $\hbar$-expansion cancellation *(reproduction / symbolic check)*
+
+*(Machine-check reproducing the known derivation in Patel & Ramsey-Musolf, `arXiv:1101.4665v2`, and Ou & Zhang, `arXiv:2612.12486v1`, 8 December 2026, Sec. 5.1; not a new theorem.)*
 
 Expanding $V_{\mathrm{eff}}(\phi,T;\xi) = V_0(\phi) + \hbar V_1(\phi,T;\xi) + \hbar^2 V_2(\phi,T;\xi) + \mathcal{O}(\hbar^3)$, $C = \hbar C_1 + \hbar^2 C_2 + \mathcal{O}(\hbar^3)$, and the phase minimum $\phi_\star = \phi_0 + \hbar\phi_1 + \hbar^2\phi_2 + \mathcal{O}(\hbar^3)$ about a $\xi$-independent tree-level extremum $V_0'(\phi_0)=0$ yields $\phi_1 = -V_1'(\phi_0)/V_0''(\phi_0)$ and
 $$\mathcal{F}_\pm(T) = V_0(\phi_0) + \hbar V_1(\phi_0) + \hbar^2\left[V_2(\phi_0) - \frac{(V_1'(\phi_0))^2}{2 V_0''(\phi_0)}\right] + \mathcal{O}(\hbar^3).$$
@@ -48,11 +60,13 @@ The $\mathcal{O}(\hbar)$ and $\mathcal{O}(\hbar^2)$ Nielsen identities $\xi\part
 $$\xi\partial_\xi\left[V_2(\phi_0) - \frac{(V_1'(\phi_0))^2}{2 V_0''(\phi_0)}\right] = -C_1(\phi_0)V_1'(\phi_0) + C_1(\phi_0)V_1'(\phi_0) = 0.$$
 This is checked symbolically in `src/mod1_symbolic_nielsen.py` (`hbar_2loop_F_form`, `hbar_2loop_nielsen_cancel`).
 
-### 2.2 Thermal 3D EFT $\mathcal{O}(g_D^4)$ Nielsen identities & finite-$\xi$ failure
+### 2.2 Thermal 3D EFT $\mathcal{O}(g_D^4)$ Nielsen identities, surface-term argument *(reproduction)*, & finite-$\xi$ failure
+
+*(The $\mathcal{O}(g_D^4)$ potential/kinetic Nielsen identities and the surface-term argument for the gauge independence of $\mathcal{B}_1$ are **reproductions** of Ou & Zhang, `arXiv:2612.12486v1`, 8 December 2026, Secs. 5.1–5.2 [`eq:V_gi_surface`], building on Löfgren et al., `arXiv:2112.05472v2`, and Hirvonen et al., `arXiv:2112.08912v2`, and generalized to electroweak by Liu, Qin & Bian, `arXiv:2512.05565v2`. What is added here is the explicit finite-$\xi$ direct-minimization error formula $\delta\mathcal{F}_{\mathrm{spurious}}$ below.)*
 
 In the dimensionally reduced Abelian Higgs model with $\lambda \sim g_D^3$, $\phi \sim T$, $\nabla \sim g_D^{3/2}T$, the leading potential $U_{\mathrm{LO}}(\phi,T)$ is manifestly $\xi_3$-independent, while $U_{\mathrm{NLO}}(\phi,T;\xi_3)$ and $Z_g(\phi,T)$ satisfy
 $$\xi_3 \partial_{\xi_3} U_{\mathrm{NLO}} = -C_g\,\partial_\phi U_{\mathrm{LO}}, \qquad \xi_3 \partial_{\xi_3} Z_g = -2\,\partial_\phi C_g = 0, \qquad C_g = \frac{g_D T \sqrt{\xi_3}}{16\pi}.$$
-On the LO $O(3)$ bounce $\nabla^2\phi_{b,0} = \partial_\phi U_{\mathrm{LO}}(\phi_{b,0},T)$ with $\phi'_{b,0}(0)=0$ and $\phi_{b,0}(r) \propto e^{-m_f r}/r$ as $r\to\infty$,
+On the LO $O(3)$ bounce $\nabla^2\phi_{b,0} = \partial_\phi U_{\mathrm{LO}}(\phi_{b,0},T)$ with $\phi'_{b,0}(0)=0$ and $\phi_{b,0}(r) \propto e^{-m_f r}/r$ as $r\to\infty$, the surface-term argument (Ou & Zhang, `arXiv:2612.12486v1`, Sec. 5.2) gives
 $$\xi_3\partial_{\xi_3}\mathcal{B}_1 = -\frac{C_g}{T}\int d^3x\,\nabla^2\phi_{b,0} = -\frac{4\pi C_g}{T}\left[r^2\phi'_{b,0}(r)\right]_0^\infty = 0.$$
 Conversely, if one naively minimizes $U_{\mathrm{LO}} + U_{\mathrm{NLO}}$ directly at finite $\xi_3$, the shifted minimum satisfies $\phi_\star(\xi_3) - \phi_0 \simeq 2 C_g = \frac{g_D T\sqrt{\xi_3}}{8\pi}$, inducing a spurious free-energy shift
 $$\delta\mathcal{F}_{\mathrm{spurious}} = \frac{1}{2}U''_{\mathrm{LO}}(\phi_0)(2 C_g)^2 + (-2 C_g U''_{\mathrm{LO}}(\phi_0))(2 C_g) = -2 C_g^2 U''_{\mathrm{LO}}(\phi_0) = -\frac{g_D^2 T^2 \xi_3}{128\pi^2} U''_{\mathrm{LO}}(\phi_0).$$
@@ -107,7 +121,7 @@ In `arXiv:2512.05565v2` (`sources[2]` of `PC-2799`), the ultrasoft 3D SMEFT pote
 | $\partial_{\ln\bar\mu} V_2$ (SM, unnormalized) | `[0.0016023737405452077041 +/- 1.59e-23]` | `[0.00040725871661394545935 +/- 3.50e-26]` |
 | RG violation $\Delta(\partial_{\ln\bar\mu} V_2)$ | — | `[0.0011951150239312622447 +/- 3.42e-23]` |
 
-#### Certified 3D SMEFT ultrasoft bounce-action impact ($\bar\mu_3 = T_n$, $\mathcal{B}_{\mathrm{tot}}^{\mathrm{exact}} = 140$)
+#### Counterfactual 3D SMEFT bounce-action test if the printed `arXiv:2512.05565v2` $V_{\mathrm{NLO}}^0$ were used ($\bar\mu_3 = T_n$, $\mathcal{B}_{\mathrm{tot}}^{\mathrm{exact}} = 140$)
 
 | $\Lambda$ (GeV) | $T_n$ (GeV) | $\mathcal{B}_0$ | $\mathcal{B}_1^{V,\mathrm{exact}}$ | $\mathcal{B}_1^{V,\mathrm{PRD}}$ | $\mathcal{B}_1^Z$ | $\Delta\mathcal{B}_1$ (PRD$-$exact) | $e^{-\Delta\mathcal{B}_1}$ | $\beta/H$ (exact / PRD) | $\Delta\mathcal{B}_{[0.5,2]T}$ (exact / PRD) | $\phi_{Z=0}/\phi_0$ |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -115,7 +129,7 @@ In `arXiv:2512.05565v2` (`sources[2]` of `PC-2799`), the ultrasoft 3D SMEFT pote
 | 600 | 75.350 | 207.0659 | $-10.4252$ | $+3.7434$ | $-56.6407$ | $+14.1686$ | $7.02\times 10^{-7}$ | 862.1 / 1051.4 | 15.7263 / 6.4984 | 0.0454 |
 | 610 | 79.804 | 217.0753 | $-13.7015$ | $+5.3419$ | $-63.3737$ | $+19.0434$ | $5.36\times 10^{-9}$ | 1197.3 / 1537.4 | 19.9728 / 7.0783 | 0.0493 |
 
-For all three benchmarks, the published $V_{\mathrm{NLO}}^0$ flips the sign of $\mathcal{B}_1^V$, shifts $\mathcal{B}_1$ upward by $+10.15$ to $+19.04$ (suppressing the nucleation rate by $4\times 10^{-5}$ to $5\times 10^{-9}$), shifts $\beta/H$ upward by $+17\%$ to $+28\%$, and understates the residual $\bar\mu_3 \in [0.5, 2]T_n$ variation by more than a factor of $2$. The exact zero-crossing $\phi_{Z=0}$ sits at $4.1\%$–$4.9\%$ of the bounce center value $\phi_0$, directly inside the bubble tail where `arXiv:2512.05565v2` Eq. (380) diverges.
+**Important scoping note:** The shifts above quantify **only the counterfactual effect that the printed $V_{\mathrm{NLO}}^0$ formula (Eqs. (350)–(360)) would have if inserted into our own 3D SMEFT calculation** at fixed $T_n$ (flipping the sign of $\mathcal{B}_1^V$, shifting $\mathcal{B}_1$ upward by $+10.15$ to $+19.04$, suppressing $e^{-\mathcal{B}}$ by $3.93\times 10^{-5}$ to $5.36\times 10^{-9}$, shifting $\beta/H$ upward by $+17\%$ to $+28\%$, and understating residual $\bar\mu_3 \in [0.5, 2]T_n$ variation by more than $2\times$). Because `arXiv:2512.05565v2` provides plotted curves without tabulated numerical values or public source code, this does **not** prove that the paper's numerical calculations used the printed erroneous expression rather than a correct internal expression; **the effect on the published numerical results of `arXiv:2512.05565v2` is left undetermined.** Separately, the exact zero-crossing $\phi_{Z=0}$ sits at $4.1\%$–$4.9\%$ of the bounce center value $\phi_0$, directly inside the bubble tail where Eq. (380) diverges.
 
 ### Additional verified errata in `arXiv:2512.05565v2` and companion `arXiv:2601.05793v2`
 
@@ -126,11 +140,13 @@ For all three benchmarks, the published $V_{\mathrm{NLO}}^0$ flips the sign of $
 
 ---
 
-## 4. Dark-Sector $U(1)_D$ Abelian Higgs 3D EFT & Full-EOS Wall Velocities
+## 4. Dark-Sector $U(1)_D$ Abelian Higgs 3D EFT & Full-EOS Wall Velocities *(Reproduction of Ou & Zhang, `arXiv:2612.12486v1`, 8 Dec 2026, with Auxiliary Arb/Scale Checks)*
 
-We independently replicate the dark-sector $U(1)_D$ Abelian Higgs benchmarks `BP1` ($g_D = 0.11$, $\lambda = 3.1678\times 10^{-4}$, $\mu = 30\,\mathrm{GeV}$) and `BP2` ($g_D = 0.17$, $\lambda = 8.3521\times 10^{-4}$, $\mu = 2\,\mathrm{GeV}$) from Ou & Zhang (`arXiv:2612.12486v1`) using exact Arb constants $c = [-0.3487227363522909040041 \pm 2.77\times 10^{-23}]$, $\zeta'(-1)/\zeta(-1) = [1.985053724405411150567 \pm 3.60\times 10^{-23}]$, and $\zeta'(-3)/\zeta(-3) = [0.6454291629329161373300 \pm 3.70\times 10^{-23}]$, matching `Table II` ($Q = 3782.999\,\mathrm{GeV}$ vs `3783`, $Q = 162.903\,\mathrm{GeV}$ vs `162.9`) and `Table III`:
+*(**Reproduction, not a new result:** the `BP1`/`BP2` benchmark inputs [Table 2], 3D EFT LO/NLO wall velocities [Table 3], conventional one-loop finite-$\xi$ drifts [Sec. 4.2], small-$\xi$ loss of the one-loop `BP2` wall root [Sec. 4.3, where Ou & Zhang report no stable root for $\xi < 0.684$], and $\mathcal{B}_1$ surface-term argument [Sec. 5.2] are all due to **R. Ou and M. Zhang, `arXiv:2612.12486v1` (8 December 2026)**. New additions in this section are limited to the 80-dps Arb gauge-invariance certifications, explicit Yukawa-tail boundary residuals, $Q/Q_3$ scale-variation bands, large-$\xi$ shifted-minimum diagnostics $\phi_+(T) > 0$, and printed entropy-slope stability values $d\mathcal{R}/dv_w < 0$.)*
 
-#### 4.1 3D EFT nucleation, thermodynamics, and full-EOS wall velocities vs `arXiv:2612.12486v1` Table III
+We reproduce the dark-sector $U(1)_D$ Abelian Higgs benchmarks `BP1` ($g_D = 0.11$, $\lambda = 3.1678\times 10^{-4}$, $\mu = 30\,\mathrm{GeV}$) and `BP2` ($g_D = 0.17$, $\lambda = 8.3521\times 10^{-4}$, $\mu = 2\,\mathrm{GeV}$) from Ou & Zhang (`arXiv:2612.12486v1`, 8 December 2026) using exact Arb constants $c = [-0.3487227363522909040041 \pm 2.77\times 10^{-23}]$, $\zeta'(-1)/\zeta(-1) = [1.985053724405411150567 \pm 3.60\times 10^{-23}]$, and $\zeta'(-3)/\zeta(-3) = [0.6454291629329161373300 \pm 3.70\times 10^{-23}]$, matching their Table 2 ($Q = 3782.999\,\mathrm{GeV}$ vs `3783`, $Q = 162.903\,\mathrm{GeV}$ vs `162.9`) and Table 3:
+
+#### 4.1 Reproduction of `BP1`/`BP2` 3D EFT nucleation, thermodynamics, and full-EOS wall velocities (`arXiv:2612.12486v1`, Table 3)
 
 | Benchmark & order | $\kappa = Q_3/T$ | $T_N$ (GeV) [pub] | $10^4\alpha_N$ [pub] | $\Psi_N$ [pub] | $\beta/H$ | $v_w$ full-EOS [pub] | $v_J$ | $v_w^{\mathrm{fit}}$ |
 |---|---|---|---|---|---|---|---|---|
@@ -139,17 +155,17 @@ We independently replicate the dark-sector $U(1)_D$ Abelian Higgs benchmarks `BP
 | `BP2` LO | `0.183854` | `23.7590` [`23.7590`] | `0.6238` [`0.6238`] | `0.999818` [`0.999818`] | `42402.2` | **`0.58303`** [`0.58303`] | `0.58304` | `0.58278` |
 | `BP2` NLO | `0.183854` | `23.8323` [`23.8323`] | `0.5067` [`0.5067`] | `0.999851` [`0.999851`] | `67024.5` | **`0.57966`** [`0.57966`] | `0.58226` | `0.58221` |
 
-Note that all four wall velocities match `arXiv:2612.12486v1` Table III to all five printed decimal places (`0.00000` rounded difference), and each selected hybrid wall satisfies exact entropy-production stability $d\mathcal{R}/dv_w < 0$ (`BP1` LO/NLO: $-2.22\times 10^{-5}, -1.98\times 10^{-5}$; `BP2` LO/NLO: $-1.11\times 10^{-4}, -9.79\times 10^{-5}$).
+Note that all four wall velocities reproduce Ou & Zhang (`arXiv:2612.12486v1`, 8 December 2026) Table 3 to all five printed decimal places (`0.00000` rounded difference), and our added stability diagnostic confirms each selected hybrid wall satisfies exact entropy-production stability $d\mathcal{R}/dv_w < 0$ (`BP1` LO/NLO: $-2.22\times 10^{-5}, -1.98\times 10^{-5}$; `BP2` LO/NLO: $-1.11\times 10^{-4}, -9.79\times 10^{-5}$).
 
-#### 4.2 Certified gauge invariance over $\xi_3 \in \{0, 0.5, 1, 5, 20\}$ and scale-variation bands
+#### 4.2 Auxiliary Arb gauge-invariance certifications ($\xi_3 \in \{0, 0.5, 1, 5, 20\}$) and scale-variation bands *(new checks on reproduced benchmarks)*
 
 - **`BP1`:** 80-dps Arb phase free-energy drift $\max_{\xi_3}|\Delta \mathcal{F}_{\mathrm{NLO}}| / |\Delta U_{\mathrm{LO}}| = 2.502\times 10^{-60}$; bounce action drift (with exact Yukawa boundary-tail completion for $U_{\mathrm{NLO}}^\xi$) $\max_{\xi_3}|\Delta \mathcal{B}_1| = 1.742\times 10^{-7}$ (uncompleted boundary term $1.228\times 10^{-4}$). At $Q/Q_0 \in \{0.5, 2.0\}$, $T_N \in [545.263, 545.699]\,\mathrm{GeV}$ and $10^4\alpha_N \in [0.1028, 0.1099]$.
 - **`BP2`:** 80-dps Arb $\max_{\xi_3}|\Delta \mathcal{F}_{\mathrm{NLO}}| / |\Delta U_{\mathrm{LO}}| = 2.215\times 10^{-62}$; $\max_{\xi_3}|\Delta \mathcal{B}_1| = 1.467\times 10^{-7}$ (boundary term $1.359\times 10^{-4}$). At $Q/Q_0 \in \{0.5, 2.0\}$, $T_N \in [23.808, 23.857]\,\mathrm{GeV}$ and $10^4\alpha_N \in [0.4717, 0.5446]$.
 - **Sensitivity to $Q_3$ away from the $T_c$-matched $\kappa$:** For both ultra-weak benchmarks, shifting $Q_3$ to $0.5\kappa T$ or $0.8\kappa T$ preserves well-behaved $\mathcal{B}_0+\mathcal{B}_1$ solutions (`BP1`: $T_N = 545.404, 545.429\,\mathrm{GeV}$; `BP2`: $T_N = 23.824, 23.826\,\mathrm{GeV}$), whereas raising $Q_3$ to $1.2\kappa T$ drives $\beta/H < 0$ (`BP1`: $T_N = 546.455\,\mathrm{GeV}$; `BP2`: $T_N = 23.917\,\mathrm{GeV}$) and doubling to $2.0\kappa T$ drives $\mathcal{B}_0+\mathcal{B}_1 < 0$ everywhere—directly confirming why $Q_3 = \kappa T$ must be matched via $T_c^{\mathrm{LO}} = T_c^{\mathrm{NLO}}$.
 
-#### 4.3 Conventional one-loop Arnold–Espinosa finite-$\xi$ failure (with shifted $\phi_+(T)$)
+#### 4.3 Reproduction of conventional one-loop Arnold–Espinosa finite-$\xi$ drifts and `BP2` small-$\xi$ root loss (`arXiv:2612.12486v1`, Secs. 4.2–4.3)
 
-Across $\xi \in [0, 20]$, conventional one-loop thermodynamics drifts substantially (`BP1`: $\Delta T_N = +0.417\%$, $\Delta\alpha_N = -20.391\%$, $\Delta(\Delta p/p) = -53.350\%$; `BP2`: $\Delta T_N = +0.853\%$, $\Delta\alpha_N = -14.889\%$, $\Delta(\Delta p/p) = -39.487\%$). Moreover, at large $\xi$ ($\xi = 5$ for `BP1`, $\xi = 20$ for `BP2`), the Arnold–Espinosa ring term induces a spurious negative curvature $V''_{\mathrm{conv}}(0,T;\xi) < 0$ shifting the symmetric minimum to $\phi_+(T) > 0$. On `BP2`, solving the full-EOS LTE equations reproduces the qualitative Landau-gauge breakdown reported in `arXiv:2612.12486v1` ($\xi < 0.684$):
+Across $\xi \in [0, 20]$, we reproduce the conventional one-loop thermodynamic drifts reported in Ou & Zhang (`arXiv:2612.12486v1`, 8 December 2026, Sec. 4.2: they report $\Delta T_N = +0.42\%, \Delta\alpha_N = -20.32\%$ for `BP1` and $+0.85\%, -14.88\%$ for `BP2`; we obtain `BP1`: $\Delta T_N = +0.417\%$, $\Delta\alpha_N = -20.391\%$, $\Delta(\Delta p/p) = -53.350\%$; `BP2`: $\Delta T_N = +0.853\%$, $\Delta\alpha_N = -14.889\%$, $\Delta(\Delta p/p) = -39.487\%$). As an added numerical diagnostic, at large $\xi$ ($\xi = 5$ for `BP1`, $\xi = 20$ for `BP2`), the Arnold–Espinosa ring term induces a spurious negative curvature $V''_{\mathrm{conv}}(0,T;\xi) < 0$ shifting the symmetric minimum to $\phi_+(T) > 0$. On `BP2`, solving the full-EOS LTE equations **reproduces** the qualitative small-$\xi$ breakdown discovered by Ou & Zhang (`arXiv:2612.12486v1`, 8 December 2026, Sec. 4.3, where they report no stable $v_w$ for $\xi < 0.684$):
 
 | `BP2` conv. 1-loop $\xi$ | $T_N$ (GeV) | $10^4\alpha_N$ | $\Psi_N$ | $v_J$ | $v_w$ full-EOS | $v_w^{\mathrm{fit}}$ |
 |---|---|---|---|---|---|---|
@@ -200,6 +216,7 @@ Verified errata in `arXiv:2608.30115v2`:
 - Strictly a **partial result** on `PC-002799`: full gauge independence of the statistical/dynamical fluctuation prefactor $A_{\mathrm{stat}}\cdot A_{\mathrm{dyn}}$ in 3D thermal SMEFT, non-equilibrium $W/Z$/gluon collision-kernel gauge independence beyond LTE, higher-order $\mathcal{O}(\xi)$ and $\mathcal{O}(g^5)$ derivative terms, non-perturbative magnetic-sector physics (Linde problem), and formal proof-assistant verification remain open.
 - Conventional 1-loop scans in `src/mod3_abelian_higgs_eft.py` replicate the Arnold–Espinosa one-loop prescription of `arXiv:2612.12486v1`; full 4D non-zero Matsubara two-loop sum-integrals (as in Sec. 3.3 of `arXiv:2612.12486v1`) are not re-evaluated.
 - All `python-flint` Arb balls provide rigorous outward-rounded arithmetic on the stated expressions; ODE shooting (`DOP853`) and numerical quadrature (`scipy.integrate.quad`) are verified by tolerances, boundary-term checks, and independent agreement with published benchmarks, not interval ODE enclosures.
+- The `arXiv:2512.05565v2` bounce-action, nucleation-rate, $\beta/H$, and $\bar\mu_3$-variation shifts test only the counterfactual effect of inserting the printed Eqs. (350)–(360) formula into our own 3D SMEFT calculation; whether the paper's published plots used that printed formula numerically (and hence any effect on the paper's published numerical results) is left undetermined.
 
 ---
 
